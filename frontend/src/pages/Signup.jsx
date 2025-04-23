@@ -1,5 +1,6 @@
 "use client";
 
+import { Link } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
@@ -7,16 +8,9 @@ import { Button } from "../components/ui/button";
 import { Input } from "../components/ui/input";
 import { Label } from "../components/ui/label";
 import { Logo } from "../components/Logo";
-import {
-	Mail,
-	User,
-	Lock,
-	Eye,
-	EyeOff,
-	ArrowRight,
-	Check,
-	ChevronLeft,
-} from "lucide-react";
+import { Mail, User, Lock, Eye, EyeOff, ArrowRight, Check } from "lucide-react";
+// Import the ErrorHighlight component at the top of the file
+import { ErrorHighlight } from "../components/ui/form-error";
 
 // Add this keyframes animation
 const floatAnimation = `
@@ -35,6 +29,47 @@ const floatAnimation = `
   }
   100% {
     transform: translateY(0) translateX(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 0.9;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes glow {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(255, 255, 255, 0.3), 0 0 10px rgba(138, 75, 255, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.5), 0 0 20px rgba(138, 75, 255, 0.4);
+  }
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
   }
 }
 `;
@@ -56,7 +91,8 @@ export default function Signup() {
 	const navigate = useNavigate();
 	const location = useLocation();
 	const [formData, setFormData] = useState({
-		fullName: "",
+		firstName: "",
+		lastName: "",
 		email: "",
 		password: "",
 		confirmPassword: "",
@@ -67,12 +103,15 @@ export default function Signup() {
 	const [currentStep, setCurrentStep] = useState(1);
 	const totalSteps = 2;
 	const [fieldErrors, setFieldErrors] = useState({
-		fullName: "",
+		firstName: "",
+		lastName: "",
 		email: "",
 		password: "",
 		confirmPassword: "",
 	});
+	const [errorMsg, setErrorMsg] = useState("");
 	const [animationDirection, setAnimationDirection] = useState("left");
+	const [isGoogleHovered, setIsGoogleHovered] = useState(false);
 
 	// Set animation direction based on navigation
 	useEffect(() => {
@@ -83,12 +122,29 @@ export default function Signup() {
 		}
 	}, [location]);
 
+	// Check if passwords match whenever either password field changes
+	useEffect(() => {
+		if (currentStep === 2 && formData.confirmPassword) {
+			if (formData.password !== formData.confirmPassword) {
+				setFieldErrors((prev) => ({
+					...prev,
+					confirmPassword: "Passwords do not match",
+				}));
+			} else {
+				setFieldErrors((prev) => ({
+					...prev,
+					confirmPassword: "",
+				}));
+			}
+		}
+	}, [formData.password, formData.confirmPassword, currentStep]);
+
 	const handleChange = (e) => {
 		const { name, value } = e.target;
 		setFormData((prev) => ({ ...prev, [name]: value }));
 
-		// Clear error when typing
-		if (fieldErrors[name]) {
+		// Clear error when typing (except for confirmPassword which is handled by the useEffect)
+		if (fieldErrors[name] && name !== "confirmPassword") {
 			setFieldErrors((prev) => ({ ...prev, [name]: "" }));
 		}
 	};
@@ -98,8 +154,13 @@ export default function Signup() {
 		let isValid = true;
 
 		if (step === 1) {
-			if (!formData.fullName.trim()) {
-				errors.fullName = "Full name is required";
+			if (!formData.firstName.trim()) {
+				errors.firstName = "First name is required";
+				isValid = false;
+			}
+
+			if (!formData.lastName.trim()) {
+				errors.lastName = "Last name is required";
 				isValid = false;
 			}
 
@@ -130,12 +191,13 @@ export default function Signup() {
 			}
 		}
 
-		setFieldErrors(errors);
+		setFieldErrors((prev) => ({ ...prev, ...errors }));
 		return isValid;
 	};
 
 	const handleSubmit = async (e) => {
 		e.preventDefault();
+		setErrorMsg("");
 
 		if (currentStep < totalSteps) {
 			if (validateStep(currentStep)) {
@@ -182,19 +244,23 @@ export default function Signup() {
 	// Calculate password strength
 	const calculatePasswordStrength = (password) => {
 		if (!password) return 0;
+
 		let strength = 0;
 
 		// Length check
-		if (password.length >= 6) strength += 25;
+		if (password.length >= 6) strength += 20;
 
 		// Contains uppercase
-		if (/[A-Z]/.test(password)) strength += 25;
+		if (/[A-Z]/.test(password)) strength += 20;
+
+		// Contains lowercase
+		if (/[a-z]/.test(password)) strength += 20;
 
 		// Contains number
-		if (/[0-9]/.test(password)) strength += 25;
+		if (/[0-9]/.test(password)) strength += 20;
 
 		// Contains special char
-		if (/[^A-Za-z0-9]/.test(password)) strength += 25;
+		if (/[^A-Za-z0-9]/.test(password)) strength += 20;
 
 		return strength;
 	};
@@ -250,8 +316,32 @@ export default function Signup() {
 		},
 	};
 
+	// Google button animation variants
+	const googleButtonVariants = {
+		initial: {
+			scale: 1,
+			background: "rgba(255, 255, 255, 0.15)",
+			y: 0,
+		},
+		hover: {
+			scale: 1.03,
+			background: "rgba(255, 255, 255, 0.25)",
+			y: -3,
+			transition: {
+				scale: { type: "spring", stiffness: 400, damping: 10 },
+				background: { duration: 0.2 },
+				y: { type: "spring", stiffness: 400, damping: 15 },
+			},
+		},
+		tap: {
+			scale: 0.97,
+			y: 0,
+			transition: { type: "spring", stiffness: 400, damping: 10 },
+		},
+	};
+
 	return (
-		<div className="min-h-screen w-full bg-background text-foreground overflow-hidden">
+		<div className="min-h-screen w-full bg-background text-foreground overflow-hidden flex items-center justify-center px-4 py-6 sm:py-8 md:py-12">
 			{/* Background elements - similar to FloorPlanCreator */}
 			<div className="fixed inset-0 z-0">
 				<div className="absolute top-0 right-0 w-1/3 h-1/3 bg-purple-500 rounded-full filter blur-[150px] opacity-20 dark:opacity-20"></div>
@@ -264,344 +354,374 @@ export default function Signup() {
 			<AnimatePresence mode="wait">
 				<motion.div
 					key="signup-page"
-					className="w-full max-w-5xl z-10 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col md:flex-row items-stretch rounded-3xl shadow-2xl overflow-hidden"
-					variants={pageVariants}
+					className="w-full max-w-5xl min-h-[600px] z-10 flex flex-col md:flex-row items-stretch rounded-2xl sm:rounded-3xl shadow-2xl overflow-hidden"
 					initial="initial"
 					animate="animate"
 					exit="exit">
 					{/* Left side - Form */}
-					<div className="w-full md:w-1/2 bg-white/5 dark:bg-white/5 backdrop-blur-xl border-r border-white/10 dark:border-white/10 p-8 md:p-12 order-2 md:order-1 relative overflow-hidden">
+					<div className="w-full md:w-1/2 bg-white/5 dark:bg-white/5 backdrop-blur-xl border-r border-white/10 dark:border-white/10 p-4 sm:p-6 md:p-8 lg:p-12 order-2 md:order-1 relative overflow-auto max-h-[90vh] md:max-h-none">
 						<motion.div
-							className="max-w-md mx-auto relative z-10"
+							className="max-w-md mx-auto relative z-10 flex flex-col px-2 sm:px-4 md:px-6 justify-between h-full"
 							initial={{ opacity: 0 }}
 							animate={{ opacity: 1 }}
 							transition={{ delay: 0.3, duration: 0.5 }}>
-							<div className="md:hidden mb-8">
-								<Logo size="default" />
-							</div>
-
-							<motion.div variants={itemVariants} className="mb-8">
-								<h2 className="text-3xl font-bold text-foreground">
-									{currentStep === 1 ? "Create account" : "Set up password"}
-								</h2>
-								<p className="text-foreground/70 mt-2">
-									{currentStep === 1 ? (
-										<>
-											Already have an account?{" "}
-											<a
-												className="text-purple-400 hover:text-purple-300 hover:underline font-medium cursor-pointer"
-												onClick={navigateToLogin}>
-												Sign in
-											</a>
-										</>
-									) : (
-										"Choose a secure password for your account"
-									)}
-								</p>
-							</motion.div>
-
-							<div className="md:hidden">
-								<motion.div variants={itemVariants} className="mb-8">
-									<Button
-										type="button"
-										onClick={handleGoogleSignUp}
-										className="w-full bg-white/10 dark:bg-white/10 text-foreground border border-white/20 dark:border-white/20 py-2 rounded-xl flex items-center justify-center gap-3 h-12 transition-all duration-300 hover:bg-white/15 dark:hover:bg-white/15 shadow-sm"
-										disabled={isLoading}>
-										<svg className="h-5 w-5" viewBox="0 0 24 24">
-											<path
-												d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
-												fill="#4285F4"
-											/>
-											<path
-												d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
-												fill="#34A853"
-											/>
-											<path
-												d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"
-												fill="#FBBC05"
-											/>
-											<path
-												d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
-												fill="#EA4335"
-											/>
-											<path d="M1 1h22v22H1z" fill="none" />
-										</svg>
-										<span>Continue with Google</span>
-									</Button>
-								</motion.div>
-
-								<motion.div variants={itemVariants} className="relative my-8">
-									<div className="absolute inset-0 flex items-center">
-										<div className="w-full border-t border-white/10 dark:border-white/10"></div>
-									</div>
-									<div className="relative flex justify-center">
-										<span className="bg-transparent px-4 text-sm text-foreground/70">
-											or continue with email
-										</span>
+							{/* Form content */}
+							<div className="">
+								<motion.div variants={itemVariants} className="mb-4 sm:mb-6">
+									<div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2">
+										<div>
+											<h1 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+												{currentStep === 1
+													? "Create your account"
+													: "Set up your password"}
+											</h1>
+											<p className="text-slate-500 dark:text-slate-400 text-sm mt-1">
+												{currentStep === 1
+													? "Enter your details to get started"
+													: "Choose a secure password for your account"}
+											</p>
+										</div>
+										<div className="flex items-center gap-1 mt-2 sm:mt-0">
+											{Array.from({ length: totalSteps }).map((_, index) => (
+												<div
+													key={index}
+													className={`h-2 w-6 sm:w-8 rounded-full transition-colors duration-300 ${
+														index + 1 <= currentStep
+															? "bg-purple-600"
+															: "bg-slate-200 dark:bg-slate-700"
+													}`}></div>
+											))}
+										</div>
 									</div>
 								</motion.div>
-							</div>
 
-							<form onSubmit={handleSubmit}>
-								<AnimatePresence mode="wait">
+								<form onSubmit={handleSubmit}>
 									{currentStep === 1 && (
 										<motion.div
-											key="step1"
 											variants={stepVariants}
 											initial="hidden"
 											animate="visible"
 											exit="exit"
-											className="space-y-6">
-											<div className="space-y-2">
-												<Label
-													htmlFor="fullName"
-													className="text-sm font-medium text-foreground/90">
-													Full Name
-												</Label>
-												<div className="relative">
-													<User className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-foreground/50" />
-													<Input
-														id="fullName"
-														name="fullName"
-														value={formData.fullName}
-														onChange={handleChange}
-														placeholder="John Doe"
-														className={`pl-10 h-12 rounded-xl border-white/10 dark:border-white/10 bg-white/10 dark:bg-white/10 text-foreground focus:ring-purple-500 ${
-															fieldErrors.fullName
-																? "border-red-500 dark:border-red-500/70"
-																: ""
-														}`}
-													/>
+											className="space-y-1">
+											<div className="gap-4">
+												<div className="space-y-1 sm:space-y-2">
+													<Label
+														htmlFor="firstName"
+														className="text-sm font-medium text-slate-700 dark:text-slate-300">
+														First Name
+													</Label>
+													<ErrorHighlight
+														isError={!!fieldErrors.firstName}
+														errorMessage={fieldErrors.firstName}
+														className="">
+														<div className="relative">
+															<User className="absolute left-3 top-1/2 -translate-y-1/2 h-4 sm:h-5 w-4 sm:w-5 text-slate-400" />
+															<Input
+																id="firstName"
+																name="firstName"
+																value={formData.firstName}
+																onChange={handleChange}
+																className={`pl-9 sm:pl-10 h-10 sm:h-12 rounded-xl border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 focus:ring-purple-500 ${
+																	fieldErrors.firstName
+																		? "border-2 border-red-500 dark:border-red-500/70"
+																		: ""
+																}`}
+															/>
+														</div>
+													</ErrorHighlight>
 												</div>
-												{fieldErrors.fullName && (
-													<p className="text-sm text-red-400">
-														{fieldErrors.fullName}
-													</p>
-												)}
+											</div>
+											<div className="gap-4">
+												<div className="space-y-1 sm:space-y-2">
+													<Label
+														htmlFor="lastName"
+														className="text-sm font-medium text-slate-700 dark:text-slate-300">
+														Last Name
+													</Label>
+													<ErrorHighlight
+														isError={!!fieldErrors.lastName}
+														errorMessage={fieldErrors.lastName}
+														className="">
+														<div className="relative">
+															<User className="absolute left-3 top-1/2 -translate-y-1/2 h-4 sm:h-5 w-4 sm:w-5 text-slate-400" />
+															<Input
+																id="lastName"
+																name="lastName"
+																value={formData.lastName}
+																onChange={handleChange}
+																className={`pl-9 sm:pl-10 h-10 sm:h-12 rounded-xl border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 focus:ring-purple-500 ${
+																	fieldErrors.lastName
+																		? "border-2 border-red-500 dark:border-red-500/70"
+																		: ""
+																}`}
+															/>
+														</div>
+													</ErrorHighlight>
+												</div>
 											</div>
 
-											<div className="space-y-2">
+											<div className="pb-1 space-y-1 sm:space-y-2">
 												<Label
 													htmlFor="email"
-													className="text-sm font-medium text-foreground/90">
+													className="text-sm font-medium text-slate-700 dark:text-slate-300">
 													Email
 												</Label>
-												<div className="relative">
-													<Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-foreground/50" />
-													<Input
-														id="email"
-														name="email"
-														type="email"
-														value={formData.email}
-														onChange={handleChange}
-														placeholder="name@example.com"
-														className={`pl-10 h-12 rounded-xl border-white/10 dark:border-white/10 bg-white/10 dark:bg-white/10 text-foreground focus:ring-purple-500 ${
-															fieldErrors.email
-																? "border-red-500 dark:border-red-500/70"
-																: ""
-														}`}
-													/>
-												</div>
-												{fieldErrors.email && (
-													<p className="text-sm text-red-400">
-														{fieldErrors.email}
-													</p>
-												)}
+												<ErrorHighlight
+													isError={!!fieldErrors.email}
+													errorMessage={fieldErrors.email}
+													className="mt-1">
+													<div className="relative">
+														<Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 sm:h-5 w-4 sm:w-5 text-slate-400" />
+														<Input
+															id="email"
+															name="email"
+															type="email"
+															value={formData.email}
+															onChange={handleChange}
+															placeholder="name@example.com"
+															className={`pl-9 sm:pl-10 h-10 sm:h-12 rounded-xl border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 focus:ring-purple-500 ${
+																fieldErrors.email
+																	? "border-2 border-red-500 dark:border-red-500/70"
+																	: ""
+															}`}
+														/>
+													</div>
+												</ErrorHighlight>
 											</div>
 										</motion.div>
 									)}
 
 									{currentStep === 2 && (
 										<motion.div
-											key="step2"
 											variants={stepVariants}
 											initial="hidden"
 											animate="visible"
 											exit="exit"
-											className="space-y-6">
-											<div className="space-y-2">
+											className="space-y-3 sm:space-y-4">
+											<div className="space-y-1 sm:space-y-2">
 												<Label
 													htmlFor="password"
-													className="text-sm font-medium text-foreground/90">
+													className="text-sm font-medium text-slate-700 dark:text-slate-300">
 													Password
 												</Label>
-												<div className="relative">
-													<Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-foreground/50" />
-													<Input
-														id="password"
-														name="password"
-														type={showPassword ? "text" : "password"}
-														value={formData.password}
-														onChange={handleChange}
-														placeholder="••••••••"
-														className={`pl-10 pr-10 h-12 rounded-xl border-white/10 dark:border-white/10 bg-white/10 dark:bg-white/10 text-foreground focus:ring-purple-500 ${
-															fieldErrors.password
-																? "border-red-500 dark:border-red-500/70"
-																: ""
-														}`}
-													/>
+												<div className="flex flex-row w-full items-top gap-2">
+													<ErrorHighlight
+														isError={!!fieldErrors.password}
+														errorMessage={fieldErrors.password}
+														className="flex-grow w-full">
+														<div className="relative">
+															<Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 sm:h-5 w-4 sm:w-5 text-slate-400" />
+															<Input
+																id="password"
+																name="password"
+																type={showPassword ? "text" : "password"}
+																value={formData.password}
+																onChange={handleChange}
+																placeholder="••••••••"
+																className={`pl-9 sm:pl-10 pr-10 h-10 sm:h-12 rounded-xl border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 focus:ring-purple-500 ${
+																	fieldErrors.password
+																		? "border-2 border-red-500 dark:border-red-500/70"
+																		: ""
+																}`}
+															/>
+														</div>
+													</ErrorHighlight>
 													<button
 														type="button"
-														className="absolute right-3 top-1/2 -translate-y-1/2 text-foreground/50 hover:text-foreground/80"
+														className="text-black bg-purple-500/10 dark:text-white dark:bg-purple-500/10 p-2 sm:p-2.5 rounded hover:opacity-90 transition-colors h-10 w-10 sm:h-11 sm:w-11 flex items-center justify-center flex-shrink-0"
 														onClick={() => setShowPassword(!showPassword)}>
 														{showPassword ? (
-															<EyeOff className="h-5 w-5" />
+															<EyeOff className="h-4 sm:h-5 w-4 sm:w-5" />
 														) : (
-															<Eye className="h-5 w-5" />
+															<Eye className="h-4 sm:h-5 w-4 sm:w-5" />
 														)}
 													</button>
 												</div>
-												{fieldErrors.password && (
-													<p className="text-sm text-red-400">
-														{fieldErrors.password}
-													</p>
-												)}
 											</div>
 
-											<div className="space-y-2">
-												<Label
-													htmlFor="confirmPassword"
-													className="text-sm font-medium text-foreground/90">
-													Confirm Password
-												</Label>
-												<div className="relative">
-													<Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-foreground/50" />
-													<Input
-														id="confirmPassword"
-														name="confirmPassword"
-														type={showConfirmPassword ? "text" : "password"}
-														value={formData.confirmPassword}
-														onChange={handleChange}
-														placeholder="••••••••"
-														className={`pl-10 pr-10 h-12 rounded-xl border-white/10 dark:border-white/10 bg-white/10 dark:bg-white/10 text-foreground focus:ring-purple-500 ${
-															fieldErrors.confirmPassword
-																? "border-red-500 dark:border-red-500/70"
-																: ""
-														}`}
-													/>
-													<button
-														type="button"
-														className="absolute right-3 top-1/2 -translate-y-1/2 text-foreground/50 hover:text-foreground/80"
-														onClick={() =>
-															setShowConfirmPassword(!showConfirmPassword)
-														}>
-														{showConfirmPassword ? (
-															<EyeOff className="h-5 w-5" />
-														) : (
-															<Eye className="h-5 w-5" />
-														)}
-													</button>
-												</div>
-												{fieldErrors.confirmPassword && (
-													<p className="text-sm text-red-400">
-														{fieldErrors.confirmPassword}
-													</p>
-												)}
-											</div>
-
-											<div className="space-y-2">
-												<div className="flex items-center justify-between">
-													<p className="text-sm font-medium text-foreground/90">
-														Password Strength
-													</p>
-													<span className="text-xs font-medium text-foreground/70">
-														{passwordStrength <= 25
-															? "Weak"
-															: passwordStrength <= 50
-															? "Fair"
-															: passwordStrength <= 75
-															? "Good"
-															: "Strong"}
-													</span>
-												</div>
-												<div className="bg-white/5 dark:bg-white/5 h-2 rounded-full overflow-hidden">
+											<div className="space-y-1 sm:space-y-2">
+												<p className="text-sm font-medium text-slate-700 dark:text-slate-300">
+													Password Strength
+												</p>
+												<div className="bg-slate-100 dark:bg-slate-700 h-2 rounded-full overflow-hidden">
 													<div
-														className={`h-full rounded-full ${
-															passwordStrength <= 25
-																? "bg-red-500"
-																: passwordStrength <= 50
-																? "bg-yellow-500"
-																: passwordStrength <= 75
-																? "bg-green-500"
-																: "bg-gradient-to-r from-purple-500 to-cyan-500"
-														}`}
+														className="bg-purple-600 h-full rounded-full"
 														style={{ width: `${passwordStrength}%` }}></div>
 												</div>
 												<div className="flex flex-wrap gap-2 mt-1">
-													<div className="flex items-center gap-1 text-xs text-foreground/70">
+													<div className="flex items-center gap-1 text-xs text-slate-500 dark:text-slate-400">
 														<Check
 															className={`h-3 w-3 ${
 																formData.password &&
 																formData.password.length >= 6
 																	? "text-green-500"
-																	: "text-foreground/40"
+																	: "text-slate-400"
 															}`}
 														/>
-														<span>At least 6 characters</span>
+														<span>Length</span>
 													</div>
-													<div className="flex items-center gap-1 text-xs text-foreground/70">
+													<div className="flex items-center gap-1 text-xs text-slate-500 dark:text-slate-400">
 														<Check
 															className={`h-3 w-3 ${
 																formData.password &&
 																/[A-Z]/.test(formData.password)
 																	? "text-green-500"
-																	: "text-foreground/40"
+																	: "text-slate-400"
 															}`}
 														/>
 														<span>Uppercase</span>
 													</div>
-													<div className="flex items-center gap-1 text-xs text-foreground/70">
+													<div className="flex items-center gap-1 text-xs text-slate-500 dark:text-slate-400">
 														<Check
 															className={`h-3 w-3 ${
 																formData.password &&
 																/[0-9]/.test(formData.password)
 																	? "text-green-500"
-																	: "text-foreground/40"
+																	: "text-slate-400"
 															}`}
 														/>
 														<span>Number</span>
 													</div>
+													<div className="flex items-center gap-1 text-xs text-slate-500 dark:text-slate-400">
+														<Check
+															className={`h-3 w-3 ${
+																formData.password &&
+																/[!@#$%^&*(),.?":{}|<>]/.test(formData.password)
+																	? "text-green-500"
+																	: "text-slate-400"
+															}`}
+														/>
+														<span>Special</span>
+													</div>
+												</div>
+											</div>
+
+											<div className="space-y-1 sm:space-y-2">
+												<Label
+													htmlFor="confirmPassword"
+													className="text-sm font-medium text-slate-700 dark:text-slate-300">
+													Confirm Password
+												</Label>
+												<div className="flex flex-row w-full items-top gap-2">
+													<ErrorHighlight
+														isError={!!fieldErrors.confirmPassword}
+														errorMessage={fieldErrors.confirmPassword}
+														className="flex-grow w-full">
+														<div className="relative">
+															<Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 sm:h-5 w-4 sm:w-5 text-slate-400" />
+															<Input
+																id="confirmPassword"
+																name="confirmPassword"
+																type={showConfirmPassword ? "text" : "password"}
+																value={formData.confirmPassword}
+																onChange={handleChange}
+																placeholder="••••••••"
+																className={`pl-9 sm:pl-10 pr-10 h-10 sm:h-12 rounded-xl border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 focus:ring-purple-500 ${
+																	fieldErrors.confirmPassword
+																		? "border-2 border-red-500 dark:border-red-500/70"
+																		: ""
+																}`}
+															/>
+															{formData.confirmPassword &&
+																formData.password ===
+																	formData.confirmPassword && (
+																	<div className="absolute right-3 top-1/2 -translate-y-1/2">
+																		<Check className="h-4 sm:h-5 w-4 sm:w-5 text-green-500" />
+																	</div>
+																)}
+														</div>
+													</ErrorHighlight>
+													<button
+														type="button"
+														className="text-black bg-purple-500/10 dark:text-white dark:bg-purple-500/10 p-2 sm:p-2.5 rounded hover:opacity-90 transition-colors h-10 w-10 sm:h-11 sm:w-11 flex items-center justify-center flex-shrink-0"
+														onClick={() =>
+															setShowConfirmPassword(!showConfirmPassword)
+														}>
+														{showConfirmPassword ? (
+															<EyeOff className="h-4 sm:h-5 w-4 sm:w-5" />
+														) : (
+															<Eye className="h-4 sm:h-5 w-4 sm:w-5" />
+														)}
+													</button>
 												</div>
 											</div>
 										</motion.div>
 									)}
-								</AnimatePresence>
 
-								<motion.div variants={itemVariants} className="mt-8 flex gap-3">
-									<Button
-										type="button"
-										onClick={goBack}
-										className="flex-1 bg-white/10 dark:bg-white/10 text-foreground border border-white/20 dark:border-white/20 py-2 rounded-xl flex items-center justify-center gap-2 h-12 transition-all duration-300 hover:bg-white/15 dark:hover:bg-white/15">
-										<ChevronLeft className="h-4 w-4" />
-										<span>{currentStep > 1 ? "Back" : "Sign in instead"}</span>
-									</Button>
-									<Button
-										type="submit"
-										className="flex-1 bg-gradient-to-r from-purple-600 to-cyan-600 hover:from-purple-700 hover:to-cyan-700 text-white py-2 rounded-xl flex items-center justify-center gap-2 h-12 transition-all duration-300 hover:shadow-lg hover:shadow-purple-500/20"
-										disabled={isLoading}>
-										{isLoading ? (
-											<div className="flex items-center gap-2">
-												<div className="h-4 w-4 rounded-full border-2 border-white border-t-transparent animate-spin"></div>
-												<span>Processing...</span>
-											</div>
-										) : (
-											<div className="flex items-center gap-2">
-												<span>
-													{currentStep < totalSteps
-														? "Continue"
-														: "Create account"}
-												</span>
-												<ArrowRight className="h-4 w-4" />
-											</div>
+									{/* Error message */}
+									{errorMsg && (
+										<motion.div
+											initial={{ opacity: 0, y: 10 }}
+											animate={{ opacity: 1, y: 0 }}
+											className="mt-4 p-3 bg-red-500/20 text-red-400 text-sm rounded-lg">
+											{errorMsg}
+										</motion.div>
+									)}
+
+									<motion.div
+										variants={itemVariants}
+										className="mt-4 sm:mt-6 flex gap-2 sm:gap-3">
+										{currentStep > 1 && (
+											<Button
+												type="button"
+												onClick={goBack}
+												className="flex-1 bg-slate-100 hover:bg-slate-200 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-800 dark:text-white py-1 sm:py-2 rounded-xl flex items-center justify-center gap-1 sm:gap-2 h-10 sm:h-12 transition-all duration-300">
+												Back
+											</Button>
 										)}
-									</Button>
-								</motion.div>
-							</form>
+										<Button
+											type="submit"
+											className="flex-1 bg-purple-600 hover:bg-purple-700 text-white py-1 sm:py-2 rounded-xl flex items-center justify-center gap-1 sm:gap-2 h-10 sm:h-12 transition-all duration-300 hover:shadow-lg hover:shadow-purple-500/20"
+											disabled={isLoading}>
+											{isLoading ? (
+												<div className="flex items-center gap-1 sm:gap-2">
+													<div className="h-3 w-3 sm:h-4 sm:w-4 rounded-full border-2 border-white border-t-transparent animate-spin"></div>
+													<span className="text-sm sm:text-base">
+														Creating account...
+													</span>
+												</div>
+											) : (
+												<div className="flex items-center gap-1 sm:gap-2">
+													<span className="text-sm sm:text-base">
+														{currentStep < totalSteps
+															? "Continue"
+															: "Create account"}
+													</span>
+													<ArrowRight className="h-3 w-3 sm:h-4 sm:w-4" />
+												</div>
+											)}
+										</Button>
+									</motion.div>
+								</form>
+							</div>
+
+							<motion.div variants={itemVariants} className="mt-4 text-center">
+								<div className="relative">
+									<div className="absolute inset-0 flex items-center">
+										<div className="w-full border-t border-slate-200 dark:border-slate-700"></div>
+									</div>
+									<div className="relative flex justify-center">
+										<span className="bg-transparent px-4 text-xs text-slate-500 dark:text-slate-400">
+											Already have an account?
+										</span>
+									</div>
+								</div>
+
+								<Link
+									to="/login"
+									className="mt-2 inline-block text-sm text-purple-600 dark:text-purple-400 font-medium hover:underline"
+									onClick={(e) => {
+										e.preventDefault();
+										navigateToLogin();
+									}}>
+									Sign in
+								</Link>
+							</motion.div>
 						</motion.div>
 					</div>
 
 					{/* Right side - Illustration */}
-					<div className="w-full md:w-1/2 bg-gradient-to-br from-purple-500 to-cyan-500 dark:from-indigo-600 dark:to-purple-800 p-8 md:p-12 flex flex-col justify-between relative overflow-hidden order-1 md:order-2">
+					<div className="w-full md:w-1/2 bg-gradient-to-br from-purple-500 to-cyan-500 dark:from-indigo-600 dark:to-purple-800 p-4 sm:p-6 md:p-8 lg:p-12 flex flex-col justify-between relative overflow-hidden order-1 md:order-2 min-h-[300px] sm:min-h-[400px] md:min-h-0">
 						<div className="absolute inset-0">
 							{/* Animated background elements */}
 							<div className="absolute inset-0 opacity-20">
@@ -676,29 +796,30 @@ export default function Signup() {
 							initial={{ opacity: 0, y: 20 }}
 							animate={{ opacity: 1, y: 0 }}
 							transition={{ delay: 0.2, duration: 0.5 }}>
-							<div className="relative mb-8">
+							<div className="relative mb-4 sm:mb-8">
 								<div className="absolute -inset-1 bg-white/20 dark:bg-white/10 rounded-lg blur"></div>
 								<Logo size="large" className="relative" text="text-4xl" />
 							</div>
-							<h1 className="text-4xl font-bold text-white mb-2 drop-shadow-md">
+							<h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-2 drop-shadow-md">
 								Join FloorPlanAI today
 							</h1>
-							<p className="text-white/90 dark:text-white/80 drop-shadow-sm">
+							<p className="text-white/90 dark:text-white/80 drop-shadow-sm text-sm sm:text-base">
 								Create your account to start designing your dream home with our
 								AI-powered floor plan generator.
 							</p>
 						</motion.div>
 
+						{/* Feature boxes - hidden on small screens, visible on medium and up */}
 						<motion.div
-							className="relative z-10 space-y-4 mt-8"
+							className="relative z-10 space-y-3 sm:space-y-4 mt-4 sm:mt-8 hidden sm:block"
 							initial={{ opacity: 0, y: 20 }}
 							animate={{ opacity: 1, y: 0 }}
 							transition={{ delay: 0.4, duration: 0.5 }}>
-							<div className="flex items-center gap-4 bg-white/10 dark:bg-white/5 backdrop-blur-md p-2 rounded-xl border border-white/20 dark:border-white/10 transition-colors duration-300">
-								<div className="w-12 h-12 rounded-full bg-white/20 dark:bg-white/10 flex items-center justify-center shadow-inner">
+							<div className="flex items-center gap-3 sm:gap-4 bg-white/10 dark:bg-white/5 backdrop-blur-md p-2 sm:p-2 rounded-xl border border-white/20 dark:border-white/10 transition-colors duration-300">
+								<div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/20 dark:bg-white/10 flex items-center justify-center shadow-inner">
 									<svg
 										xmlns="http://www.w3.org/2000/svg"
-										className="h-6 w-6 text-white"
+										className="h-5 w-5 sm:h-6 sm:w-6 text-white"
 										fill="none"
 										viewBox="0 0 24 24"
 										stroke="currentColor">
@@ -711,20 +832,20 @@ export default function Signup() {
 									</svg>
 								</div>
 								<div>
-									<h3 className="text-white font-medium">
+									<h3 className="text-white font-medium text-sm sm:text-base">
 										Free to get started
 									</h3>
-									<p className="text-white/70 text-sm">
+									<p className="text-white/70 text-xs sm:text-sm">
 										Create your first floor plan for free
 									</p>
 								</div>
 							</div>
 
-							<div className="flex items-center gap-4 bg-white/10 dark:bg-white/5 backdrop-blur-md p-2 rounded-xl border border-white/20 dark:border-white/10 transition-colors duration-300">
-								<div className="w-12 h-12 rounded-full bg-white/20 dark:bg-white/10 flex items-center justify-center shadow-inner">
+							<div className="flex items-center gap-3 sm:gap-4 bg-white/10 dark:bg-white/5 backdrop-blur-md p-2 sm:p-2 rounded-xl border border-white/20 dark:border-white/10 transition-colors duration-300">
+								<div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/20 dark:bg-white/10 flex items-center justify-center shadow-inner">
 									<svg
 										xmlns="http://www.w3.org/2000/svg"
-										className="h-6 w-6 text-white"
+										className="h-5 w-5 sm:h-6 sm:w-6 text-white"
 										fill="none"
 										viewBox="0 0 24 24"
 										stroke="currentColor">
@@ -737,41 +858,124 @@ export default function Signup() {
 									</svg>
 								</div>
 								<div>
-									<h3 className="text-white font-medium">Secure by design</h3>
-									<p className="text-white/70 text-sm">
+									<h3 className="text-white font-medium text-sm sm:text-base">
+										Secure by design
+									</h3>
+									<p className="text-white/70 text-xs sm:text-sm">
 										Your data is always protected
 									</p>
 								</div>
 							</div>
 						</motion.div>
 
-						<motion.div className="mt-8" variants={itemVariants}>
-							<Button
-								type="button"
+						{/* Google sign-up button - show on first step only */}
+						<motion.div className="mt-4 sm:mt-8 relative z-10">
+							<motion.button
 								onClick={handleGoogleSignUp}
-								className="w-full bg-white/15 dark:bg-white/10 text-white border border-white/30 dark:border-white/20 py-2 rounded-xl flex items-center justify-center gap-3 h-12 transition-all duration-300 hover:bg-white/25 dark:hover:bg-white/15 backdrop-blur-sm shadow-lg shadow-black/5"
-								disabled={isLoading}>
-								<svg className="h-5 w-5" viewBox="0 0 24 24">
-									<path
-										d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
-										fill="#4285F4"
+								disabled={isLoading}
+								className="w-full border border-white/30 dark:border-white/20 py-1 sm:py-2 rounded-xl flex items-center justify-center gap-2 sm:gap-3 h-10 sm:h-12 transition-all duration-300 backdrop-blur-sm shadow-lg shadow-black/5 text-sm sm:text-base overflow-hidden relative"
+								variants={googleButtonVariants}
+								initial="initial"
+								whileHover="hover"
+								whileTap="tap"
+								onHoverStart={() => setIsGoogleHovered(true)}
+								onHoverEnd={() => setIsGoogleHovered(false)}
+								style={{
+									backgroundSize: "200% 200%",
+									backgroundImage:
+										"linear-gradient(45deg, rgba(255,255,255,0.1), rgba(255,255,255,0.2), rgba(138,75,255,0.2), rgba(255,255,255,0.1))",
+									animation: isGoogleHovered
+										? "gradientShift 3s ease infinite, glow 1.5s ease-in-out infinite"
+										: "none",
+								}}>
+								{/* Animated background */}
+								<div
+									className="absolute inset-0 bg-gradient-to-r from-white/10 via-white/20 to-white/10 dark:from-white/5 dark:via-white/15 dark:to-white/5"
+									style={{
+										backgroundSize: "200% 100%",
+										animation: isGoogleHovered
+											? "shimmer 2s infinite linear"
+											: "none",
+										opacity: isGoogleHovered ? 1 : 0,
+										transition: "opacity 0.3s ease",
+									}}></div>
+
+								{/* Google icon with enhanced animation */}
+								<motion.div
+									animate={
+										isGoogleHovered
+											? {
+													rotate: [0, -5, 5, -5, 0],
+													scale: [1, 1.1, 1, 1.1, 1],
+											  }
+											: {}
+									}
+									transition={{ duration: 0.5, ease: "easeInOut" }}
+									className="flex items-center justify-center relative">
+									<motion.div
+										className="absolute inset-0 bg-white/20 rounded-full"
+										initial={{ scale: 0, opacity: 0 }}
+										animate={
+											isGoogleHovered
+												? { scale: 1.5, opacity: 0.5 }
+												: { scale: 0, opacity: 0 }
+										}
+										transition={{ duration: 0.5 }}
 									/>
-									<path
-										d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
-										fill="#34A853"
-									/>
-									<path
-										d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"
-										fill="#FBBC05"
-									/>
-									<path
-										d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
-										fill="#EA4335"
-									/>
-									<path d="M1 1h22v22H1z" fill="none" />
-								</svg>
-								<span>Continue with Google</span>
-							</Button>
+									<svg
+										className="h-4 w-4 sm:h-5 sm:w-5 relative z-10"
+										viewBox="0 0 24 24">
+										<path
+											d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
+											fill="#4285F4"
+										/>
+										<path
+											d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
+											fill="#34A853"
+										/>
+										<path
+											d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"
+											fill="#FBBC05"
+										/>
+										<path
+											d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
+											fill="#EA4335"
+										/>
+										<path d="M1 1h22v22H1z" fill="none" />
+									</svg>
+								</motion.div>
+
+								{isLoading ? (
+									<div className="flex items-center gap-2 text-white">
+										<div className="h-3 w-3 sm:h-4 sm:w-4 rounded-full border-2 border-white border-t-transparent animate-spin"></div>
+										<span>Signing up...</span>
+									</div>
+								) : (
+									<motion.span
+										className="text-white font-medium relative"
+										animate={
+											isGoogleHovered
+												? {
+														scale: [1, 1.05, 1, 1.05, 1],
+														x: [0, 2, 0, 2, 0],
+												  }
+												: { scale: 1, x: 0 }
+										}
+										transition={{
+											duration: 1,
+											repeat: isGoogleHovered ? Number.POSITIVE_INFINITY : 0,
+											repeatType: "loop",
+										}}>
+										Continue with Google
+										<motion.span
+											className="absolute bottom-0 left-0 w-full h-0.5 bg-white/60"
+											initial={{ scaleX: 0, originX: 0 }}
+											animate={isGoogleHovered ? { scaleX: 1 } : { scaleX: 0 }}
+											transition={{ duration: 0.3 }}
+										/>
+									</motion.span>
+								)}
+							</motion.button>
 						</motion.div>
 					</div>
 				</motion.div>
