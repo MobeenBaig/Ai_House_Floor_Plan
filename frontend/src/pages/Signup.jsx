@@ -355,6 +355,7 @@ export default function Signup() {
 				<motion.div
 					key="signup-page"
 					className="w-full max-w-5xl min-h-[600px] z-10 flex flex-col md:flex-row items-stretch rounded-2xl sm:rounded-3xl shadow-2xl overflow-hidden"
+					variants={pageVariants}
 					initial="initial"
 					animate="animate"
 					exit="exit">
@@ -402,7 +403,7 @@ export default function Signup() {
 											initial="hidden"
 											animate="visible"
 											exit="exit"
-											className="space-y-1">
+											className="space-y-2">
 											<div className="gap-4">
 												<div className="space-y-1 sm:space-y-2">
 													<Label
@@ -460,7 +461,7 @@ export default function Signup() {
 												</div>
 											</div>
 
-											<div className="pb-1 space-y-1 sm:space-y-2">
+											<div className="space-y-1 sm:space-y-2">
 												<Label
 													htmlFor="email"
 													className="text-sm font-medium text-slate-700 dark:text-slate-300">
@@ -815,7 +816,7 @@ export default function Signup() {
 							initial={{ opacity: 0, y: 20 }}
 							animate={{ opacity: 1, y: 0 }}
 							transition={{ delay: 0.4, duration: 0.5 }}>
-							<div className="flex items-center gap-3 sm:gap-4 bg-white/10 dark:bg-white/5 backdrop-blur-md p-2 sm:p-2 rounded-xl border border-white/20 dark:border-white/10 transition-colors duration-300">
+							<div className="flex items-center gap-3 sm:gap-4 bg-white/10 dark:bg-white/5 backdrop-blur-md p-3 sm:p-4 rounded-xl border border-white/20 dark:border-white/10 transition-colors duration-300">
 								<div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/20 dark:bg-white/10 flex items-center justify-center shadow-inner">
 									<svg
 										xmlns="http://www.w3.org/2000/svg"
@@ -841,7 +842,7 @@ export default function Signup() {
 								</div>
 							</div>
 
-							<div className="flex items-center gap-3 sm:gap-4 bg-white/10 dark:bg-white/5 backdrop-blur-md p-2 sm:p-2 rounded-xl border border-white/20 dark:border-white/10 transition-colors duration-300">
+							<div className="flex items-center gap-3 sm:gap-4 bg-white/10 dark:bg-white/5 backdrop-blur-md p-3 sm:p-4 rounded-xl border border-white/20 dark:border-white/10 transition-colors duration-300">
 								<div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/20 dark:bg-white/10 flex items-center justify-center shadow-inner">
 									<svg
 										xmlns="http://www.w3.org/2000/svg"
