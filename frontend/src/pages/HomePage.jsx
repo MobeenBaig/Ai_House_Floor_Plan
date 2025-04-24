@@ -13,6 +13,7 @@ import {
 	Sparkles,
 	Zap,
 } from "lucide-react";
+import { Logo } from "../components/Logo";
 
 const HomePage = () => {
 	const navigate = useNavigate();
@@ -476,39 +477,8 @@ const HomePage = () => {
 			<footer className="relative z-10 border-t border-foreground/10 py-4">
 				<div className="container mx-auto px-4">
 					<div className="flex flex-col md:flex-row items-center justify-between gap-6">
-						<div className="flex items-center gap-3">
-							<div className="relative">
-								<div className="absolute inset-0 bg-gradient-to-r from-purple-500 to-cyan-500 rounded-xl blur-sm"></div>
-								<div className="relative bg-background rounded-xl p-2.5">
-									<svg
-										xmlns="http://www.w3.org/2000/svg"
-										viewBox="0 0 24 24"
-										fill="none"
-										stroke="url(#footer-gradient)"
-										strokeWidth="2"
-										strokeLinecap="round"
-										strokeLinejoin="round"
-										className="h-6 w-6">
-										<defs>
-											<linearGradient
-												id="footer-gradient"
-												x1="0%"
-												y1="0%"
-												x2="100%"
-												y2="100%">
-												<stop offset="0%" stopColor="#8B5CF6" />
-												<stop offset="100%" stopColor="#06B6D4" />
-											</linearGradient>
-										</defs>
-										<path d="M3 9h18v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9Z" />
-										<path d="M3 9V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4" />
-										<path d="M12 12h.01" />
-									</svg>
-								</div>
-							</div>
-							<span className="text-xl font-bold bg-gradient-to-r from-purple-500 to-cyan-500 bg-clip-text text-transparent">
-								FloorPlanAI
-							</span>
+						<div className="flex items-center gap-2 group">
+							<Logo size="small" className="relative z-10" text="text-3xl" />
 						</div>
 
 						<div className="text-foreground/50">

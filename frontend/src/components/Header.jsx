@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { useNavigate, Link } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import { Button } from "./ui/button";
 import { Menu, X, Sun, Moon } from "lucide-react";
 import { useTheme } from "./ThemeProvider";
@@ -9,6 +9,7 @@ import { Logo } from "./Logo";
 
 export function Header() {
 	const navigate = useNavigate();
+	const location = useLocation();
 	const [isMenuOpen, setIsMenuOpen] = useState(false);
 	const [isScrolled, setIsScrolled] = useState(false);
 	const { theme, setTheme } = useTheme();
@@ -26,6 +27,20 @@ export function Header() {
 		setTheme(theme === "dark" ? "light" : "dark");
 	};
 
+	// Add this function to handle logo click
+	const handleLogoClick = () => {
+		if (location.pathname === "/") {
+			// If on home page, scroll to top smoothly
+			window.scrollTo({
+				top: 0,
+				behavior: "smooth",
+			});
+		} else {
+			// If on any other page, navigate to home
+			navigate("/");
+		}
+	};
+
 	return (
 		<header
 			className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
@@ -35,54 +50,59 @@ export function Header() {
 			}`}>
 			<div className="container mx-auto px-6 py-3">
 				<div className="flex items-center justify-between">
-					{/* Logo */}
+					{/* Logo - updated with new click handler */}
 					<div
-						className="flex items-center gap-2 cursor-pointer"
-						onClick={() => navigate("/")}>
-						<Logo size="small" />
+						className="flex items-center gap-2 cursor-pointer group"
+						onClick={handleLogoClick}>
+						<Logo size="small" className="relative z-10" />
 					</div>
 
-					{/* Desktop Navigation */}
-					<div className="hidden md:flex items-center space-x-8">
-						<div className="flex items-center gap-2">
+					{/* Desktop Navigation - simplified with just theme toggle and login */}
+					<div className="hidden md:flex items-center space-x-4">
+						<div className="flex items-center gap-3">
+							<div className="relative group">
+								<div className="absolute -inset-1 bg-gradient-to-r from-purple-500/30 to-cyan-500/30 rounded-full opacity-0 group-hover:opacity-100 blur-sm transition-opacity duration-300"></div>
+								<Button
+									variant="ghost"
+									size="icon"
+									onClick={toggleTheme}
+									className="relative bg-foreground/5 text-foreground/80 hover:text-foreground hover:bg-foreground/10 rounded-full transition-colors duration-300 z-10">
+									{theme === "dark" ? (
+										<Sun className="h-5 w-5" />
+									) : (
+										<Moon className="h-5 w-5" />
+									)}
+								</Button>
+							</div>
+							<Button
+								onClick={() => navigate("/login")}
+								className="bg-gradient-to-r from-purple-500 to-cyan-500 hover:from-purple-600 hover:to-cyan-600 text-white rounded-full px-6 shadow-md hover:shadow-lg hover:shadow-purple-500/20 transition-all duration-300">
+								Login
+							</Button>
+						</div>
+					</div>
+
+					{/* Mobile Menu Button - enhanced styling */}
+					<div className="md:hidden flex items-center gap-2">
+						<div className="relative group">
+							<div className="absolute -inset-1 bg-gradient-to-r from-purple-500/30 to-cyan-500/30 rounded-full opacity-0 group-hover:opacity-100 blur-sm transition-opacity duration-300"></div>
 							<Button
 								variant="ghost"
 								size="icon"
 								onClick={toggleTheme}
-								className="text-foreground/80 hover:text-foreground hover:bg-foreground/10 rounded-full">
+								className="relative bg-foreground/5 text-foreground/80 hover:text-foreground hover:bg-foreground/10 rounded-full transition-colors duration-300 z-10">
 								{theme === "dark" ? (
 									<Sun className="h-5 w-5" />
 								) : (
 									<Moon className="h-5 w-5" />
 								)}
 							</Button>
-							<Button
-								onClick={() => navigate("/login")}
-								variant="outline"
-								className="bg-gradient-to-r from-purple-500 to-cyan-500 hover:from-purple-600 hover:to-cyan-600 text-white rounded-full px-6">
-								Login
-							</Button>
 						</div>
-					</div>
-
-					{/* Mobile Menu Button */}
-					<div className="md:hidden flex items-center gap-2">
-						<Button
-							variant="ghost"
-							size="icon"
-							onClick={toggleTheme}
-							className="text-foreground/80 hover:text-foreground hover:bg-foreground/10 rounded-full">
-							{theme === "dark" ? (
-								<Sun className="h-5 w-5" />
-							) : (
-								<Moon className="h-5 w-5" />
-							)}
-						</Button>
 						<Button
 							variant="ghost"
 							size="icon"
 							onClick={() => setIsMenuOpen(!isMenuOpen)}
-							className="text-foreground/80 hover:text-foreground hover:bg-foreground/10">
+							className="text-foreground/80 hover:text-foreground hover:bg-foreground/10 rounded-full transition-transform duration-300">
 							{isMenuOpen ? (
 								<X className="h-6 w-6" />
 							) : (
@@ -92,46 +112,19 @@ export function Header() {
 					</div>
 				</div>
 
-				{/* Mobile Navigation */}
+				{/* Mobile Navigation - simplified with just login */}
 				{isMenuOpen && (
 					<div className="md:hidden pt-4 pb-2">
-						<nav className="flex flex-col space-y-4">
-							<Link
-								to="/"
-								className="text-foreground/70 hover:text-foreground transition-colors py-2"
-								onClick={() => setIsMenuOpen(false)}>
-								Home
-							</Link>
-							<a
-								href="#features"
-								className="text-foreground/70 hover:text-foreground transition-colors py-2"
-								onClick={() => setIsMenuOpen(false)}>
-								Features
-							</a>
-							<a
-								href="#how-it-works"
-								className="text-foreground/70 hover:text-foreground transition-colors py-2"
-								onClick={() => setIsMenuOpen(false)}>
-								How It Works
-							</a>
+						<div className="flex flex-col space-y-4">
 							<Button
 								onClick={() => {
 									navigate("/login");
 									setIsMenuOpen(false);
 								}}
-								variant="outline"
-								className="w-full border-foreground/20 text-foreground/70 hover:bg-foreground/10 hover:text-foreground rounded-full">
+								className="bg-gradient-to-r from-purple-500 to-cyan-500 hover:from-purple-600 hover:to-cyan-600 text-white rounded-full w-full mt-2 shadow-md hover:shadow-lg hover:shadow-purple-500/20 transition-all duration-300">
 								Login
 							</Button>
-							<Button
-								onClick={() => {
-									navigate("/create");
-									setIsMenuOpen(false);
-								}}
-								className="bg-gradient-to-r from-purple-500 to-cyan-500 hover:from-purple-600 hover:to-cyan-600 text-white rounded-full w-full mt-2">
-								Get Started
-							</Button>
-						</nav>
+						</div>
 					</div>
 				)}
 			</div>
