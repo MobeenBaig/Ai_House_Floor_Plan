@@ -5,3 +5,5 @@ flask-mongoengine
 PyJWT
 python-dotenv
 werkzeug
+dnspython 
+certifi

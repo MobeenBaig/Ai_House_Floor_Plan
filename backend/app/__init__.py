@@ -25,16 +25,6 @@ def create_app():
     # Init extensions
     db.init_app(app)
 
-    # ── CONNECTION TEST ─────────────────────────────────────────────────────────
-    try:
-        # this will actually open the connection and ping
-        db.connection.admin.command('ping')
-        print("✅ MongoDB connected successfully")
-    except Exception as e:
-        print("❌ MongoDB connection failed:", e, file=sys.stderr)
-        # Optionally abort startup if you really need Mongo up:
-        # raise
-
     # Register Blueprints and error handlers
     app.register_blueprint(auth_bp, url_prefix="/api/auth")
     register_error_handlers(app)

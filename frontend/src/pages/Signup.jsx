@@ -212,11 +212,34 @@ export default function Signup() {
 
 		setIsLoading(true);
 
-		// Simulate signup
-		setTimeout(() => {
-			setIsLoading(false);
+		try {
+			const res = await fetch("/api/auth/signup", {
+				method: "POST",
+				headers: {
+					"Content-Type": "application/json",
+				},
+				body: JSON.stringify({
+					first_name: formData.firstName,
+					last_name: formData.lastName,
+					email: formData.email,
+					password: formData.password,
+				}),
+			});
+
+			const data = await res.json();
+
+			if (!res.ok) {
+				// Backend should return { message: "..." }
+				throw new Error(data.error || "Signup failed");
+			}
+
+			// On success, redirect to login
 			navigate("/login", { state: { from: "signup" } });
-		}, 1500);
+		} catch (err) {
+			setErrorMsg(err.message);
+		} finally {
+			setIsLoading(false);
+		}
 	};
 
 	const handleGoogleSignUp = () => {

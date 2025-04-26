@@ -149,11 +149,37 @@ export default function Login() {
 
 		setIsLoading(true);
 
-		// Simulate login
-		setTimeout(() => {
-			setIsLoading(false);
+		try {
+			const res = await fetch("/api/auth/signin", {
+				method: "POST",
+				headers: { "Content-Type": "application/json" },
+				credentials: "include", // ⚠️ send/receive HttpOnly cookie
+				body: JSON.stringify({
+					email,
+					password,
+					rememberMe, // include your remember-me checkbox state
+				}),
+			});
+
+			const payload = await res.json();
+
+			if (!res.ok) {
+				// backend returns { error: "..." }
+				throw new Error(payload.error || "Login failed");
+			}
+
+			// backend responds { user: { … } }
+			const { user } = payload;
+			// store user in context/state if you have one:
+			// setUser(user);
+
+			// navigate home
 			navigate("/");
-		}, 1500);
+		} catch (err) {
+			setErrorMsg(err.message);
+		} finally {
+			setIsLoading(false);
+		}
 	};
 
 	const handleGoogleSignIn = () => {
