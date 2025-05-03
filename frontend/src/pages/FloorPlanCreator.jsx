@@ -24,8 +24,13 @@ const FloorPlanCreator = () => {
 		kitchens: 1,
 		livingRooms: 1,
 		diningRooms: 1,
-		style: "modern",
-		floors: 1,
+		mediaRooms: 0,
+		offices: 0,
+		gymRooms: 0,
+		garages: 0,
+		laundryRooms: 0,
+		libraries: 0,
+		gameRooms: 0,
 	});
 
 	// Check if mobile on mount and when window resizes
@@ -89,6 +94,7 @@ const FloorPlanCreator = () => {
 			</div>
 
 			{/* Header */}
+			{/* <Header /> */}
 
 			<div className="relative z-10 flex h-screen pt-16">
 				{/* Sidebar */}
@@ -181,7 +187,7 @@ const FloorPlanCreator = () => {
 								</motion.div>
 							</div>
 						) : (
-							<div className="mx-auto max-w-5xl">
+							<div className="mx-auto max-w-6xl">
 								<motion.div
 									initial={{ opacity: 0, y: 20 }}
 									animate={{ opacity: 1, y: 0 }}
@@ -314,27 +320,13 @@ const FloorPlanCreator = () => {
 															Total Area
 														</span>
 														<span className="font-medium text-foreground">
-															{(
-																inputs.width *
-																inputs.length *
-																inputs.floors
-															).toFixed(1)}{" "}
-															m²
-														</span>
-													</li>
-													<li className="flex justify-between">
-														<span className="text-foreground/60">
-															Number of Floors
-														</span>
-														<span className="font-medium text-foreground">
-															{inputs.floors}
+															{(inputs.width * inputs.length).toFixed(1)} m²
 														</span>
 													</li>
 													<li className="flex justify-between">
 														<span className="text-foreground/60">Style</span>
 														<span className="font-medium text-foreground">
-															{inputs.style.charAt(0).toUpperCase() +
-																inputs.style.slice(1)}
+															{/* {inputs.style.charAt(0).toUpperCase() + inputs.style.slice(1)} */}
 														</span>
 													</li>
 												</ul>
@@ -379,6 +371,58 @@ const FloorPlanCreator = () => {
 														</span>
 														<span className="font-medium text-foreground">
 															{inputs.diningRooms}
+														</span>
+													</li>
+													<li className="flex justify-between">
+														<span className="text-foreground/60">
+															Media Rooms
+														</span>
+														<span className="font-medium text-foreground">
+															{inputs.mediaRooms}
+														</span>
+													</li>
+													<li className="flex justify-between">
+														<span className="text-foreground/60">Offices</span>
+														<span className="font-medium text-foreground">
+															{inputs.offices}
+														</span>
+													</li>
+													<li className="flex justify-between">
+														<span className="text-foreground/60">
+															Gym Rooms
+														</span>
+														<span className="font-medium text-foreground">
+															{inputs.gymRooms}
+														</span>
+													</li>
+													<li className="flex justify-between">
+														<span className="text-foreground/60">Garages</span>
+														<span className="font-medium text-foreground">
+															{inputs.garages}
+														</span>
+													</li>
+													<li className="flex justify-between">
+														<span className="text-foreground/60">
+															Laundry Rooms
+														</span>
+														<span className="font-medium text-foreground">
+															{inputs.laundryRooms}
+														</span>
+													</li>
+													<li className="flex justify-between">
+														<span className="text-foreground/60">
+															Libraries
+														</span>
+														<span className="font-medium text-foreground">
+															{inputs.libraries}
+														</span>
+													</li>
+													<li className="flex justify-between">
+														<span className="text-foreground/60">
+															Game Rooms
+														</span>
+														<span className="font-medium text-foreground">
+															{inputs.gameRooms}
 														</span>
 													</li>
 												</ul>
