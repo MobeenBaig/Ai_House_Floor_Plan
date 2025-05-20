@@ -84,7 +84,7 @@ const HomePage = () => {
 			</div>
 
 			{/* Hero Section */}
-			<section className="relative z-10 pt-28 pb-20">
+			<section className="relative z-10 pt-32 pb-20">
 				<div className="container mx-auto px-4">
 					<div className="grid items-center gap-12 md:grid-cols-2">
 						<motion.div
@@ -130,7 +130,7 @@ const HomePage = () => {
 							</div>
 
 							{/* Stats */}
-							<motion.div
+							{/* <motion.div
 								className="grid grid-cols-3 gap-4 mt-12 max-w-md"
 								initial={{ opacity: 0, y: 20 }}
 								animate={{ opacity: 1, y: 0 }}
@@ -159,7 +159,7 @@ const HomePage = () => {
 										Generation Time
 									</div>
 								</div>
-							</motion.div>
+							</motion.div> */}
 						</motion.div>
 
 						<motion.div
@@ -423,7 +423,6 @@ const HomePage = () => {
 									viewport={{ once: true }}>
 									{[
 										"Multiple design options for every input",
-										"Optimized room layouts and space utilization",
 										"Customizable to your exact specifications",
 										"Download and share your designs instantly",
 									].map((item, index) => (

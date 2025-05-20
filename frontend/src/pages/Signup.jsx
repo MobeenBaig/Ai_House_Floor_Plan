@@ -834,7 +834,7 @@ export default function Signup() {
 						</motion.div>
 
 						{/* Feature boxes - hidden on small screens, visible on medium and up */}
-						<motion.div
+						{/* <motion.div
 							className="relative z-10 space-y-3 sm:space-y-4 mt-4 sm:mt-8 hidden sm:block"
 							initial={{ opacity: 0, y: 20 }}
 							animate={{ opacity: 1, y: 0 }}
@@ -890,7 +890,7 @@ export default function Signup() {
 									</p>
 								</div>
 							</div>
-						</motion.div>
+						</motion.div> */}
 
 						{/* Google sign-up button - show on first step only */}
 						<motion.div className="mt-4 sm:mt-8 relative z-10">

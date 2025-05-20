@@ -5,9 +5,8 @@ import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Button } from "../components/ui/button";
 import { FloorPlanCanvas } from "../components/FloorPlanCanvas";
-import { FloorPlanCard } from "../components/FloorPlanCard";
-import { Header } from "../components/Header";
 import { Sidebar } from "../components/Sidebar";
+import { Home, Download, Printer, ArrowLeft } from "lucide-react";
 
 const FloorPlanCreator = () => {
 	const navigate = useNavigate();
@@ -24,13 +23,7 @@ const FloorPlanCreator = () => {
 		kitchens: 1,
 		livingRooms: 1,
 		diningRooms: 1,
-		mediaRooms: 0,
-		offices: 0,
-		gymRooms: 0,
-		garages: 0,
-		laundryRooms: 0,
-		libraries: 0,
-		gameRooms: 0,
+		garages: 1,
 	});
 
 	// Check if mobile on mount and when window resizes
@@ -52,9 +45,9 @@ const FloorPlanCreator = () => {
 
 	// Generate 3 different floor plan variations
 	const floorPlans = [
-		{ ...inputs, variant: "standard", id: 1 },
-		{ ...inputs, variant: "spacious", id: 2 },
-		{ ...inputs, variant: "efficient", id: 3 },
+		{ ...inputs, id: 1, color: "from-purple-500 to-fuchsia-500" },
+		{ ...inputs, id: 2, color: "from-cyan-500 to-blue-500" },
+		{ ...inputs, id: 3, color: "from-emerald-500 to-teal-500" },
 	];
 
 	const handleInputChange = (field, value) => {
@@ -93,9 +86,6 @@ const FloorPlanCreator = () => {
 				<div className="absolute bottom-1/4 right-1/4 w-1/3 h-1/3 bg-fuchsia-500 rounded-full filter blur-[130px] opacity-10 dark:opacity-10"></div>
 			</div>
 
-			{/* Header */}
-			{/* <Header /> */}
-
 			<div className="relative z-10 flex h-screen pt-16">
 				{/* Sidebar */}
 				<Sidebar
@@ -112,7 +102,7 @@ const FloorPlanCreator = () => {
 				{/* Main Content */}
 				<div
 					className={`flex-1 transition-all duration-300 overflow-y-auto ${
-						sidebarOpen && !isMobile ? "ml-80" : "ml-0"
+						sidebarOpen && !isMobile ? "ml-90 pr-6" : "ml-0"
 					}`}>
 					<div className="container mx-auto px-4 py-8">
 						<motion.header
@@ -146,18 +136,16 @@ const FloorPlanCreator = () => {
 											className="absolute inset-8 bg-gradient-to-r from-purple-500/40 to-cyan-500/40 rounded-full animate-pulse"
 											style={{ animationDelay: "600ms" }}></div>
 										<div className="absolute inset-0 flex items-center justify-center">
-											<svg
-												xmlns="http://www.w3.org/2000/svg"
-												viewBox="0 0 24 24"
-												fill="none"
-												stroke="url(#icon-gradient)"
-												strokeWidth="1.5"
-												strokeLinecap="round"
-												strokeLinejoin="round"
-												className="h-24 w-24">
+											<Home
+												className="h-24 w-auto text-transparent"
+												style={{
+													stroke: "url(#logo-gradient)",
+												}}
+											/>
+											<svg width="0" height="0" className="absolute">
 												<defs>
 													<linearGradient
-														id="icon-gradient"
+														id="logo-gradient"
 														x1="0%"
 														y1="0%"
 														x2="100%"
@@ -166,9 +154,6 @@ const FloorPlanCreator = () => {
 														<stop offset="100%" stopColor="#06B6D4" />
 													</linearGradient>
 												</defs>
-												<path d="M3 9h18v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9Z" />
-												<path d="M3 9V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4" />
-												<path d="M12 12h.01" />
 											</svg>
 										</div>
 									</div>
@@ -207,7 +192,8 @@ const FloorPlanCreator = () => {
 											<Button
 												variant="outline"
 												onClick={() => setShowResults(false)}
-												className="border-foreground/20 text-foreground/70 hover:bg-foreground/10 hover:text-foreground rounded-full">
+												className="border-foreground/20 text-foreground/70 hover:bg-foreground/10 hover:text-foreground rounded-full flex items-center gap-2">
+												<ArrowLeft className="h-4 w-4" />
 												Edit Requirements
 											</Button>
 											<Button className="bg-gradient-to-r from-purple-500 to-cyan-500 hover:from-purple-600 hover:to-cyan-600 text-white rounded-full">
@@ -216,19 +202,82 @@ const FloorPlanCreator = () => {
 										</div>
 									</div>
 
-									{/* Floor plan cards */}
+									{/* Floor plan cards - modernized */}
 									<div className="grid grid-cols-1 md:grid-cols-3 gap-8">
 										{floorPlans.map((plan, index) => (
-											<FloorPlanCard
+											<motion.div
 												key={plan.id}
-												plan={plan}
-												isSelected={selectedPlan === index}
-												onClick={() => setSelectedPlan(index)}
-											/>
+												className={`relative overflow-hidden rounded-2xl bg-foreground/5 backdrop-blur-sm border transition-all ${
+													selectedPlan === index
+														? "border-foreground ring-1 ring-foreground/50"
+														: "border-foreground/10"
+												} hover:scale-[1.02] cursor-pointer`}
+												whileHover={{ scale: 1.02 }}
+												onClick={() => setSelectedPlan(index)}>
+												<div className="absolute inset-0 bg-gradient-to-br from-black/10 to-black/5 z-0"></div>
+												{selectedPlan === index && (
+													<div
+														className={`absolute inset-0 bg-gradient-to-br ${plan.color} opacity-10 z-0`}></div>
+												)}
+												<div className="relative z-10 p-4">
+													<div className="overflow-hidden rounded-xl border border-foreground/10 bg-black/30 mb-4">
+														<FloorPlanCanvas
+															inputs={plan}
+															variant={
+																index === 0
+																	? "standard"
+																	: index === 1
+																	? "spacious"
+																	: "efficient"
+															}
+															height={200}
+														/>
+													</div>
+													<div className="space-y-2">
+														<div className="flex items-center justify-between">
+															<h3
+																className={`text-lg font-bold bg-gradient-to-r ${plan.color} bg-clip-text text-transparent`}>
+																Floor Plan {index + 1}
+															</h3>
+															{selectedPlan === index && (
+																<div
+																	className={`bg-gradient-to-r ${plan.color} rounded-full p-1`}>
+																	<svg
+																		xmlns="http://www.w3.org/2000/svg"
+																		className="h-4 w-4 text-white"
+																		viewBox="0 0 20 20"
+																		fill="currentColor">
+																		<path
+																			fillRule="evenodd"
+																			d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+																			clipRule="evenodd"
+																		/>
+																	</svg>
+																</div>
+															)}
+														</div>
+														{/* <p className="text-sm text-foreground/60">
+															{index === 0
+																? "Modern design with optimal space utilization"
+																: index === 1
+																? "Open concept with spacious living areas"
+																: "Efficient layout with practical room placement"}
+														</p> */}
+														<div className="pt-2 flex justify-between text-xs text-foreground/40">
+															<span>
+																{plan.width}m × {plan.length}m
+															</span>
+															<span>
+																{(plan.width * plan.length).toFixed(1)} m²
+															</span>
+														</div>
+													</div>
+												</div>
+											</motion.div>
 										))}
 									</div>
 
-									{/* Selected floor plan details */}
+									{/* Selected floor plan details - modernized */}
 									<motion.div
 										initial={{ opacity: 0, y: 20 }}
 										animate={{ opacity: 1, y: 0 }}
@@ -236,73 +285,53 @@ const FloorPlanCreator = () => {
 										className="mt-12 bg-foreground/5 backdrop-blur-lg rounded-3xl p-8 border border-foreground/10 shadow-xl">
 										<div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6">
 											<div>
-												<h3 className="text-2xl font-bold mb-1 bg-gradient-to-r from-purple-400 to-cyan-400 bg-clip-text text-transparent">
-													{floorPlans[selectedPlan].variant === "standard"
-														? "Standard Layout"
-														: floorPlans[selectedPlan].variant === "spacious"
-														? "Spacious Layout"
-														: "Efficient Layout"}
+												<h3
+													className={`text-2xl font-bold mb-1 bg-gradient-to-r ${floorPlans[selectedPlan].color} bg-clip-text text-transparent`}>
+													Floor Plan {selectedPlan + 1}
 												</h3>
-												<p className="text-foreground/60">
-													{floorPlans[selectedPlan].variant === "standard"
-														? "Balanced room sizes with traditional layout"
-														: floorPlans[selectedPlan].variant === "spacious"
-														? "Maximized living areas with open concept"
-														: "Optimized space usage with compact design"}
-												</p>
+												{/* <p className="text-foreground/60">
+													{selectedPlan === 0
+														? "Modern design with optimal space utilization"
+														: selectedPlan === 1
+														? "Open concept with spacious living areas"
+														: "Efficient layout with practical room placement"}
+												</p> */}
 											</div>
 											<div className="flex gap-3 mt-4 md:mt-0">
 												<Button
 													variant="outline"
-													className="border-foreground/20 text-foreground/70 hover:bg-foreground/10 hover:text-foreground rounded-full"
+													className="border-foreground/20 text-foreground/70 hover:bg-foreground/10 hover:text-foreground rounded-full flex items-center gap-2"
 													onClick={() => window.print()}>
-													<svg
-														xmlns="http://www.w3.org/2000/svg"
-														className="h-4 w-4 mr-2"
-														fill="none"
-														viewBox="0 0 24 24"
-														stroke="currentColor">
-														<path
-															strokeLinecap="round"
-															strokeLinejoin="round"
-															strokeWidth={2}
-															d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"
-														/>
-													</svg>
+													<Printer className="h-4 w-4" />
 													Print
 												</Button>
-												<Button className="bg-gradient-to-r from-purple-500 to-cyan-500 hover:from-purple-600 hover:to-cyan-600 text-white rounded-full">
-													<svg
-														xmlns="http://www.w3.org/2000/svg"
-														className="h-4 w-4 mr-2"
-														fill="none"
-														viewBox="0 0 24 24"
-														stroke="currentColor">
-														<path
-															strokeLinecap="round"
-															strokeLinejoin="round"
-															strokeWidth={2}
-															d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
-														/>
-													</svg>
+												<Button className="bg-gradient-to-r from-purple-500 to-cyan-500 hover:from-purple-600 hover:to-cyan-600 text-white rounded-full flex items-center gap-2">
+													<Download className="h-4 w-4" />
 													Download
 												</Button>
 											</div>
 										</div>
 
 										<div className="relative overflow-hidden rounded-2xl border border-foreground/10 bg-gradient-to-br from-foreground/5 to-foreground/10 p-1">
-											<div className="absolute inset-0 bg-gradient-to-r from-purple-500/10 to-cyan-500/10 rounded-2xl"></div>
+											<div
+												className={`absolute inset-0 bg-gradient-to-r ${floorPlans[selectedPlan].color} opacity-10 rounded-2xl`}></div>
 											<div className="relative bg-black/30 dark:bg-black/30 rounded-xl overflow-hidden">
 												<FloorPlanCanvas
 													inputs={floorPlans[selectedPlan]}
-													variant={floorPlans[selectedPlan].variant}
+													variant={
+														selectedPlan === 0
+															? "standard"
+															: selectedPlan === 1
+															? "spacious"
+															: "efficient"
+													}
 													height={500}
 												/>
 											</div>
 										</div>
 
 										<div className="mt-8 grid gap-8 md:grid-cols-2">
-											<div className="bg-foreground/5 rounded-2xl p-6">
+											<div className="bg-foreground/5 rounded-2xl p-6 border border-foreground/10 hover:border-foreground/20 transition-all">
 												<h4 className="text-lg font-semibold mb-4 text-foreground/90">
 													House Specifications
 												</h4>
@@ -323,16 +352,10 @@ const FloorPlanCreator = () => {
 															{(inputs.width * inputs.length).toFixed(1)} m²
 														</span>
 													</li>
-													<li className="flex justify-between">
-														<span className="text-foreground/60">Style</span>
-														<span className="font-medium text-foreground">
-															{/* {inputs.style.charAt(0).toUpperCase() + inputs.style.slice(1)} */}
-														</span>
-													</li>
 												</ul>
 											</div>
 
-											<div className="bg-foreground/5 rounded-2xl p-6">
+											<div className="bg-foreground/5 rounded-2xl p-6 border border-foreground/10 hover:border-foreground/20 transition-all">
 												<h4 className="text-lg font-semibold mb-4 text-foreground/90">
 													Room Count
 												</h4>
@@ -374,55 +397,9 @@ const FloorPlanCreator = () => {
 														</span>
 													</li>
 													<li className="flex justify-between">
-														<span className="text-foreground/60">
-															Media Rooms
-														</span>
-														<span className="font-medium text-foreground">
-															{inputs.mediaRooms}
-														</span>
-													</li>
-													<li className="flex justify-between">
-														<span className="text-foreground/60">Offices</span>
-														<span className="font-medium text-foreground">
-															{inputs.offices}
-														</span>
-													</li>
-													<li className="flex justify-between">
-														<span className="text-foreground/60">
-															Gym Rooms
-														</span>
-														<span className="font-medium text-foreground">
-															{inputs.gymRooms}
-														</span>
-													</li>
-													<li className="flex justify-between">
 														<span className="text-foreground/60">Garages</span>
 														<span className="font-medium text-foreground">
 															{inputs.garages}
-														</span>
-													</li>
-													<li className="flex justify-between">
-														<span className="text-foreground/60">
-															Laundry Rooms
-														</span>
-														<span className="font-medium text-foreground">
-															{inputs.laundryRooms}
-														</span>
-													</li>
-													<li className="flex justify-between">
-														<span className="text-foreground/60">
-															Libraries
-														</span>
-														<span className="font-medium text-foreground">
-															{inputs.libraries}
-														</span>
-													</li>
-													<li className="flex justify-between">
-														<span className="text-foreground/60">
-															Game Rooms
-														</span>
-														<span className="font-medium text-foreground">
-															{inputs.gameRooms}
 														</span>
 													</li>
 												</ul>
