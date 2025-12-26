@@ -14,6 +14,7 @@ import {
 	Minus,
 } from "lucide-react";
 import * as React from "react";
+import { useState } from "react";
 import {
 	getLivingRoomLimits,
 	getBedroomLimits,
@@ -27,8 +28,8 @@ export function RoomSelector({
 	className,
 	simplified = false,
 }: any) {
-	const [focusedInput, setFocusedInput] = React.useState<any>(null);
-	const [hoveredRoom, setHoveredRoom] = React.useState<any>(null);
+	const [focusedInput, setFocusedInput] = useState<any>(null);
+	const [hoveredRoom, setHoveredRoom] = useState<any>(null);
 
 	const area = (inputs.width || 0) * (inputs.length || 0);
 

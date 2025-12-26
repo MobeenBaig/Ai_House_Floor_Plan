@@ -2,6 +2,7 @@
 
 import { motion, AnimatePresence } from "framer-motion";
 import * as React from "react";
+import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import {
 	ChevronLeft,
@@ -42,11 +43,12 @@ export function HistorySidebar({
 }: HistorySidebarProps) {
 	const { data: session, status } = useSession();
 	const { toggleHistorySidebar } = useSidebar();
-	const [history, setHistory] = React.useState<FloorPlanHistoryItem[]>([]);
-	const [loading, setLoading] = React.useState(false);
-	const [selectedId, setSelectedId] = React.useState<string | null>(null);
-	const [deleteModalOpen, setDeleteModalOpen] = React.useState(false);
-	const [itemToDelete, setItemToDelete] = React.useState<string | null>(null);
+	const [history, setHistory] = useState<FloorPlanHistoryItem[]>([]);
+	const [loading, setLoading] = useState(false);
+	const [isInitialLoad, setIsInitialLoad] = useState(true);
+	const [selectedId, setSelectedId] = useState<string | null>(null);
+	const [deleteModalOpen, setDeleteModalOpen] = useState(false);
+	const [itemToDelete, setItemToDelete] = useState<string | null>(null);
 
 	const toggleSidebar = () => {
 		toggleHistorySidebar();
@@ -56,12 +58,20 @@ export function HistorySidebar({
 		expanded: { width: "288px" }, // w-72
 		collapsed: { width: "73px" },
 	};
-	
+
 	// For mobile, calculate full width minus some padding
-	const mobileWidth = typeof window !== 'undefined' ? `${window.innerWidth}px` : '100vw';
+	const mobileWidth =
+		typeof window !== "undefined" ? `${window.innerWidth}px` : "100vw";
+
+	// Set initial load to false once session status is resolved
+	useEffect(() => {
+		if (status !== "loading") {
+			setIsInitialLoad(false);
+		}
+	}, [status]);
 
 	// Fetch history when sidebar opens and user is logged in
-	React.useEffect(() => {
+	useEffect(() => {
 		if (isOpen && session?.user) {
 			fetchHistory();
 		}
@@ -164,12 +174,12 @@ export function HistorySidebar({
 						: "bg-white dark:bg-background/70 bg-gradient-to-b from-purple-500/5 to-cyan-500/5 backdrop-blur-xl border-r border-foreground/10 dark:border-foreground/10 shadow-xl z-30 hidden lg:flex"
 				)}
 				variants={isMobile ? undefined : sidebarVariants}
-				initial={isMobile ? { x: '-100%' } : false}
+				initial={isMobile ? { x: "-100%" } : false}
 				animate={
 					isMobile
 						? isOpen
 							? { x: 0 }
-							: { x: '-100%' }
+							: { x: "-100%" }
 						: isOpen
 						? "expanded"
 						: "collapsed"
@@ -219,10 +229,12 @@ export function HistorySidebar({
 					{(isOpen || isMobile) && (
 						// Expanded view - show full content
 						<div className="px-1">
-							{status === "loading" ? (
+							{isInitialLoad || status === "loading" ? (
 								<div className="space-y-3">
 									{[1, 2, 3, 4, 5].map((i) => (
-										<div key={i} className="bg-foreground/5 rounded-xl p-4 animate-pulse">
+										<div
+											key={i}
+											className="bg-gradient-to-r from-purple-500/10 to-cyan-500/10 rounded-xl p-4 animate-pulse">
 											<div className="h-4 bg-foreground/10 rounded w-3/4 mb-2"></div>
 											<div className="h-3 bg-foreground/10 rounded w-1/2"></div>
 										</div>
@@ -243,7 +255,9 @@ export function HistorySidebar({
 							) : loading ? (
 								<div className="space-y-3">
 									{[1, 2, 3, 4, 5].map((i) => (
-										<div key={i} className="bg-foreground/5 rounded-xl p-4 animate-pulse">
+										<div
+											key={i}
+											className="bg-gradient-to-r from-purple-500/10 to-cyan-500/10 rounded-xl p-4 animate-pulse">
 											<div className="h-4 bg-foreground/10 rounded w-3/4 mb-2"></div>
 											<div className="h-3 bg-foreground/10 rounded w-1/2"></div>
 										</div>

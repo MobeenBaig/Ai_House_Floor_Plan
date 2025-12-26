@@ -15,7 +15,7 @@ export function Header() {
 	const router = useRouter();
 	const pathname = usePathname();
 	const { data: session, status } = useSession();
-	const [hasAuthCookie, setHasAuthCookie] = useState(false);
+	const [isInitialLoad, setIsInitialLoad] = useState(true);
 	const [isMenuOpen, setIsMenuOpen] = useState(false);
 	const [isSidebarMenuOpen, setIsSidebarMenuOpen] = useState(false);
 	const [isScrolled, setIsScrolled] = useState(false);
@@ -34,22 +34,12 @@ export function Header() {
 		return () => window.removeEventListener("scroll", handleScroll);
 	}, []);
 
-	// Detect presence of NextAuth session cookie on mount. If a session cookie
-	// exists we show a loading skeleton while NextAuth resolves; otherwise we
-	// immediately show the Login button to avoid a brief skeleton for anonymous users.
+	// Set initial load to false once session status is resolved
 	useEffect(() => {
-		try {
-			if (typeof document !== 'undefined' && document.cookie) {
-				const c = document.cookie;
-				const hasCookie = c.includes('next-auth.session-token') || c.includes('__Secure-next-auth.session-token') || c.includes('next-auth.callback-url');
-				setHasAuthCookie(Boolean(hasCookie));
-			} else {
-				setHasAuthCookie(false);
-			}
-		} catch (e) {
-			setHasAuthCookie(false);
+		if (status !== "loading") {
+			setIsInitialLoad(false);
 		}
-	}, []);
+	}, [status]);
 
 	const toggleTheme = () => {
 		setTheme(theme === "dark" ? "light" : "dark");
@@ -93,14 +83,14 @@ export function Header() {
 									onClick={toggleTheme}
 									className="relative bg-foreground/5 text-foreground/80 hover:text-foreground hover:bg-foreground/10 rounded-full transition-colors duration-300 z-10">
 									{theme === "dark" ? (
-											<Sun className="h-5 w-5 max-[425px]:h-4 max-[425px]:w-4" />
-										) : (
-											<Moon className="h-5 w-5 max-[425px]:h-4 max-[425px]:w-4" />
-										)}
+										<Sun className="h-5 w-5 max-[425px]:h-4 max-[425px]:w-4" />
+									) : (
+										<Moon className="h-5 w-5 max-[425px]:h-4 max-[425px]:w-4" />
+									)}
 								</Button>
 							</div>
-							{status === "loading" && hasAuthCookie ? (
-								<div className="w-10 h-10 rounded-full bg-foreground/5 animate-pulse"></div>
+							{isInitialLoad || status === "loading" ? (
+								<div className="w-10 h-10 rounded-full bg-gradient-to-r from-purple-500/20 to-cyan-500/20 animate-pulse"></div>
 							) : status === "authenticated" && session ? (
 								<ProfileMenu user={session.user} />
 							) : (
@@ -128,8 +118,8 @@ export function Header() {
 								)}
 							</Button>
 						</div>
-						{status === "loading" && hasAuthCookie ? (
-							<div className="w-10 h-10 rounded-full bg-foreground/5 animate-pulse"></div>
+						{isInitialLoad || status === "loading" ? (
+							<div className="w-10 h-10 rounded-full bg-gradient-to-r from-purple-500/20 to-cyan-500/20 animate-pulse"></div>
 						) : status === "authenticated" && session ? (
 							<ProfileMenu user={session.user} />
 						) : (
@@ -148,7 +138,11 @@ export function Header() {
 									size="icon"
 									onClick={() => setIsSidebarMenuOpen(!isSidebarMenuOpen)}
 									className="text-purple-600 dark:text-purple-400 hover:text-purple-700 dark:hover:text-purple-300 hover:bg-purple-500/20 rounded-full transition-all duration-300 -mr-1">
-									{isSidebarMenuOpen ? <X className="h-5 w-5 max-[425px]:h-4 max-[425px]:w-4" /> : <Menu className="h-5 w-5 max-[425px]:h-4 max-[425px]:w-4" />}
+									{isSidebarMenuOpen ? (
+										<X className="h-5 w-5 max-[425px]:h-4 max-[425px]:w-4" />
+									) : (
+										<Menu className="h-5 w-5 max-[425px]:h-4 max-[425px]:w-4" />
+									)}
 								</Button>
 
 								<AnimatePresence>
@@ -182,8 +176,12 @@ export function Header() {
 															</div>
 														</div>
 														<div className="flex-1">
-															<div className="text-sm font-medium text-foreground/90">History</div>
-															<div className="text-xs text-foreground/60">View past designs</div>
+															<div className="text-sm font-medium text-foreground/90">
+																History
+															</div>
+															<div className="text-xs text-foreground/60">
+																View past designs
+															</div>
 														</div>
 													</button>
 
@@ -200,8 +198,12 @@ export function Header() {
 															</div>
 														</div>
 														<div className="flex-1">
-															<div className="text-sm font-medium text-foreground/90">Designer</div>
-															<div className="text-xs text-foreground/60">Customize floor plan</div>
+															<div className="text-sm font-medium text-foreground/90">
+																Designer
+															</div>
+															<div className="text-xs text-foreground/60">
+																Customize floor plan
+															</div>
 														</div>
 													</button>
 												</div>

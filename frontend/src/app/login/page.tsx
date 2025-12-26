@@ -105,9 +105,9 @@ const LoginPage: React.FC = () => {
 
 	// Load saved credentials on component mount
 	useEffect(() => {
-		const savedEmail = localStorage.getItem('rememberedEmail');
-		const savedPassword = localStorage.getItem('rememberedPassword');
-		const savedRememberMe = localStorage.getItem('rememberMe') === 'true';
+		const savedEmail = localStorage.getItem("rememberedEmail");
+		const savedPassword = localStorage.getItem("rememberedPassword");
+		const savedRememberMe = localStorage.getItem("rememberMe") === "true";
 
 		if (savedRememberMe && savedEmail && savedPassword) {
 			setEmail(savedEmail);
@@ -120,13 +120,29 @@ const LoginPage: React.FC = () => {
 	useEffect(() => {
 		if (!rememberMe) {
 			// Clear saved credentials when remember me is unchecked
-			localStorage.removeItem('rememberedEmail');
-			localStorage.removeItem('rememberedPassword');
-			localStorage.removeItem('rememberMe');
+			localStorage.removeItem("rememberedEmail");
+			localStorage.removeItem("rememberedPassword");
+			localStorage.removeItem("rememberMe");
 		}
 	}, [rememberMe]);
 
-	// Don't render page if authenticated
+	// Redirect to home if already authenticated
+	useEffect(() => {
+		if (status === "authenticated") {
+			router.push("/");
+		}
+	}, [status, router]);
+
+	// Show loading while checking session
+	if (status === "loading") {
+		return (
+			<div className="flex items-center justify-center min-h-screen">
+				<div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-purple-500"></div>
+			</div>
+		);
+	}
+
+	// Don't render page if authenticated (fallback)
 	if (status === "authenticated") {
 		return null;
 	}
@@ -240,14 +256,14 @@ const LoginPage: React.FC = () => {
 			if (result?.ok) {
 				// Handle remember me functionality
 				if (rememberMe && email && password) {
-					localStorage.setItem('rememberedEmail', email);
-					localStorage.setItem('rememberedPassword', password);
-					localStorage.setItem('rememberMe', 'true');
+					localStorage.setItem("rememberedEmail", email);
+					localStorage.setItem("rememberedPassword", password);
+					localStorage.setItem("rememberMe", "true");
 				} else {
 					// Clear saved credentials if remember me is unchecked or credentials are empty
-					localStorage.removeItem('rememberedEmail');
-					localStorage.removeItem('rememberedPassword');
-					localStorage.removeItem('rememberMe');
+					localStorage.removeItem("rememberedEmail");
+					localStorage.removeItem("rememberedPassword");
+					localStorage.removeItem("rememberMe");
 				}
 
 				// Navigate to home page on success
@@ -550,9 +566,9 @@ const LoginPage: React.FC = () => {
 													className="text-sm font-medium text-slate-700 dark:text-slate-300">
 													Password
 												</Label>
-												<span className="text-xs text-purple-600 dark:text-purple-400 hover:text-purple-500 dark:hover:text-purple-300 cursor-pointer">
+												{/* <span className="text-xs text-purple-600 dark:text-purple-400 hover:text-purple-500 dark:hover:text-purple-300 cursor-pointer">
 													Forgot password?
-												</span>
+												</span> */}
 											</div>
 											<div className="flex flex-row w-full items-top gap-2">
 												<ErrorHighlight
@@ -608,10 +624,17 @@ const LoginPage: React.FC = () => {
 													className="text-sm text-slate-600 dark:text-slate-400">
 													Remember me
 												</Label>
-												{rememberMe && localStorage.getItem('rememberedEmail') && (
+												{rememberMe && localStorage.getItem("rememberedEmail") && (
 													<span className="text-xs text-green-600 dark:text-green-400 flex items-center">
-														<svg className="w-3 h-3 mr-1" fill="currentColor" viewBox="0 0 20 20">
-															<path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+														<svg
+															className="w-3 h-3 mr-1"
+															fill="currentColor"
+															viewBox="0 0 20 20">
+															<path
+																fillRule="evenodd"
+																d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+																clipRule="evenodd"
+															/>
 														</svg>
 														Saved
 													</span>
@@ -654,7 +677,6 @@ const LoginPage: React.FC = () => {
 
 							<motion.div variants={itemVariants} className="mt-4 sm:mt-8 text-center">
 								<div className="relative">
-									
 									<div className="relative flex justify-center">
 										<span className="bg-transparent px-4 text-xs text-slate-500 dark:text-slate-400">
 											Don&#39;t have an account?

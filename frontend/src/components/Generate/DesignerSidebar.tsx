@@ -2,6 +2,7 @@
 
 import { motion, AnimatePresence } from "framer-motion";
 import * as React from "react";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
@@ -52,10 +53,10 @@ export function DesignerSidebar({
 	const mobileWidth =
 		typeof window !== "undefined" ? `${window.innerWidth}px` : "100vw";
 
-	const [focusedInput, setFocusedInput] = React.useState<any>(null);
-	const [selectedMarla, setSelectedMarla] = React.useState<string | null>(null);
-	const [widthInput, setWidthInput] = React.useState<string>("");
-	const [lengthInput, setLengthInput] = React.useState<string>("");
+	const [focusedInput, setFocusedInput] = useState<any>(null);
+	const [selectedMarla, setSelectedMarla] = useState<string | null>(null);
+	const [widthInput, setWidthInput] = useState<string>("");
+	const [lengthInput, setLengthInput] = useState<string>("");
 	const SQ_M_TO_SQ_FT = M_TO_FT * M_TO_FT; // Exact conversion: 1 m² = (3.28084)² ft²
 
 	const handleUnitToggle = (unit: string) => {
@@ -74,21 +75,23 @@ export function DesignerSidebar({
 
 		const numValue = Number.parseFloat(value);
 		// Allow empty or partial input during typing
-		if (isNaN(numValue) || value === '' || value === '-' || value === '.') {
+		if (isNaN(numValue) || value === "" || value === "-" || value === ".") {
 			return;
 		}
 
 		let valueInMeters = numValue;
 		if (selectedUnit === "ft²") {
 			valueInMeters = numValue / M_TO_FT;
-			console.log(`Converting ${numValue} ft to ${valueInMeters} meters for ${field}`);
+			console.log(
+				`Converting ${numValue} ft to ${valueInMeters} meters for ${field}`
+			);
 		} else {
 			console.log(`Using ${numValue} meters directly for ${field}`);
 		}
 
 		let constrainedValue = valueInMeters;
 		if (field === "width" || field === "length") {
-			const minDim = field === "width" ? 6.10 : 10.29;
+			const minDim = field === "width" ? 6.1 : 10.29;
 			constrainedValue = Math.min(Math.max(valueInMeters, minDim), 100);
 			// Check area constraint
 			const otherDim = field === "width" ? inputs.length : inputs.width;
@@ -127,7 +130,7 @@ export function DesignerSidebar({
 
 		let constrainedValue = newValue;
 		if (field === "width" || field === "length") {
-			const minDim = field === "width" ? 6.10 : 10.29;
+			const minDim = field === "width" ? 6.1 : 10.29;
 			constrainedValue = Math.min(Math.max(newValue, minDim), 100);
 			// Check area constraint
 			const otherDim = field === "width" ? inputs.length : inputs.width;
@@ -299,7 +302,7 @@ export function DesignerSidebar({
 															className="h-10 w-10 rounded-l-lg border-r-0 bg-foreground/5 hover:bg-foreground/10 transition-colors"
 															onClick={() => adjustValue("width", false)}
 															disabled={
-																inputs.width <= 6.10 ||
+																inputs.width <= 6.1 ||
 																(inputs.width - 0.5) * inputs.length < AREA_RANGE.min
 															}>
 															<Minus className="h-3 w-3" />
@@ -314,13 +317,22 @@ export function DesignerSidebar({
 																	: inputs.width.toFixed(2)
 															}
 															onChange={(e: any) => handleNumberInput("width", e.target.value)}
-															onFocus={() => { setFocusedInput("width"); setWidthInput(""); }}
-															onBlur={() => { setFocusedInput(null); setWidthInput(""); }}
+															onFocus={() => {
+																setFocusedInput("width");
+																setWidthInput("");
+															}}
+															onBlur={() => {
+																setFocusedInput(null);
+																setWidthInput("");
+															}}
 															className="h-10 w-20 text-center border-x-0 focus:ring-0 bg-foreground/5 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none font-medium mx-2"
 															min={
 																selectedUnit === "ft²"
-																	? Math.max(6.10 * M_TO_FT, (AREA_RANGE.min / inputs.length) * M_TO_FT)
-																	: Math.max(6.10, AREA_RANGE.min / inputs.length)
+																	? Math.max(
+																			6.1 * M_TO_FT,
+																			(AREA_RANGE.min / inputs.length) * M_TO_FT
+																	  )
+																	: Math.max(6.1, AREA_RANGE.min / inputs.length)
 															}
 															max={
 																selectedUnit === "ft²"
@@ -390,12 +402,21 @@ export function DesignerSidebar({
 															onChange={(e: any) =>
 																handleNumberInput("length", e.target.value)
 															}
-															onFocus={() => { setFocusedInput("length"); setLengthInput(""); }}
-															onBlur={() => { setFocusedInput(null); setLengthInput(""); }}
+															onFocus={() => {
+																setFocusedInput("length");
+																setLengthInput("");
+															}}
+															onBlur={() => {
+																setFocusedInput(null);
+																setLengthInput("");
+															}}
 															className="h-10 w-20 text-center border-x-0 focus:ring-0 bg-foreground/5 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none font-medium mx-2"
 															min={
 																selectedUnit === "ft²"
-																	? Math.max(10.29 * M_TO_FT, (AREA_RANGE.min / inputs.width) * M_TO_FT)
+																	? Math.max(
+																			10.29 * M_TO_FT,
+																			(AREA_RANGE.min / inputs.width) * M_TO_FT
+																	  )
 																	: Math.max(10.29, AREA_RANGE.min / inputs.width)
 															}
 															max={
