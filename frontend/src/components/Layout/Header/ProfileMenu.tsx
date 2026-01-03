@@ -37,7 +37,8 @@ export function ProfileMenu({ user }: ProfileMenuProps) {
 			{/* Profile Button */}
 			<button
 				onClick={() => setIsOpen(!isOpen)}
-				className="relative rounded-full h-10 w-10 flex items-center justify-center">
+				className="relative rounded-full h-10 w-10 flex items-center justify-center"
+			>
 				<div className="h-[38px] w-[38px] rounded-full ring-2 ring-purple-500/40 hover:ring-purple-500/60 transition-all duration-300 overflow-hidden">
 					{user.image ? (
 						<Image
@@ -89,7 +90,8 @@ export function ProfileMenu({ user }: ProfileMenuProps) {
 					<div className="p-2">
 						<button
 							onClick={handleLogout}
-							className="w-full flex items-center gap-3 px-4 py-2.5 text-foreground/80 hover:text-foreground hover:bg-foreground/5 rounded-xl transition-colors duration-200 group">
+							className="w-full flex items-center gap-3 px-4 py-2.5 text-foreground/80 hover:text-foreground hover:bg-foreground/5 rounded-xl transition-colors duration-200 group"
+						>
 							<LogOut className="h-4 w-4 group-hover:text-red-500 transition-colors" />
 							<span className="text-sm font-medium">Logout</span>
 						</button>

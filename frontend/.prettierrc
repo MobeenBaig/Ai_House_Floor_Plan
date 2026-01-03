@@ -1,0 +1,23 @@
+{
+	"useTabs": true,
+	"tabWidth": 4,
+	"endOfLine": "lf",
+
+	"semi": true,
+	"singleQuote": false,
+	"jsxSingleQuote": false,
+	"quoteProps": "as-needed",
+
+	"trailingComma": "es5",
+	"printWidth": 90,
+	"arrowParens": "always",
+
+	"bracketSpacing": true,
+	"bracketSameLine": false,
+
+	"htmlWhitespaceSensitivity": "css",
+	"proseWrap": "preserve",
+	"embeddedLanguageFormatting": "auto",
+
+	"singleAttributePerLine": false
+}

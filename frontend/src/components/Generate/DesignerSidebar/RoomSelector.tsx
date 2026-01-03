@@ -22,12 +22,7 @@ import {
 	getKitchenLimits,
 } from "@/lib/utils";
 
-export function RoomSelector({
-	inputs,
-	onChange,
-	className,
-	simplified = false,
-}: any) {
+export function RoomSelector({ inputs, onChange, className, simplified = false }: any) {
 	const [focusedInput, setFocusedInput] = useState<any>(null);
 	const [hoveredRoom, setHoveredRoom] = useState<any>(null);
 
@@ -91,13 +86,16 @@ export function RoomSelector({
 					key={room.name}
 					className="bg-foreground/5 backdrop-blur-sm rounded-xl p-4 border border-foreground/10 hover:border-foreground/20 transition-all hover:shadow-sm group"
 					onMouseEnter={() => setHoveredRoom(room.name)}
-					onMouseLeave={() => setHoveredRoom(null)}>
+					onMouseLeave={() => setHoveredRoom(null)}
+				>
 					<div className="flex items-center gap-2 mb-3">
 						<div className="relative">
 							<div
-								className={`absolute -inset-0.5 bg-gradient-to-r ${room.color} rounded-lg blur-sm opacity-30 group-hover:opacity-60 transition-opacity duration-300`}></div>
+								className={`absolute -inset-0.5 bg-gradient-to-r ${room.color} rounded-lg blur-sm opacity-30 group-hover:opacity-60 transition-opacity duration-300`}
+							></div>
 							<div
-								className={`bg-gradient-to-r ${room.color} p-1.5 rounded-lg text-white relative group-hover:scale-105 transition-transform duration-300`}>
+								className={`bg-gradient-to-r ${room.color} p-1.5 rounded-lg text-white relative group-hover:scale-105 transition-transform duration-300`}
+							>
 								{room.icon}
 							</div>
 						</div>
@@ -111,22 +109,32 @@ export function RoomSelector({
 									focusedInput === room.name
 										? `bg-gradient-to-r ${room.color} blur-sm opacity-20`
 										: ""
-								} transition-all duration-300`}></div>
+								} transition-all duration-300`}
+							></div>
 							<div className="relative flex items-center">
 								<Button
 									variant="outline"
 									size="icon"
 									className="h-10 w-10 rounded-l-lg border-r-0 bg-foreground/5 hover:bg-foreground/10 transition-colors"
 									onClick={() =>
-										onChange(room.name, Math.max(room.min, (inputs[room.name] || 0) - 1))
+										onChange(
+											room.name,
+											Math.max(
+												room.min,
+												(inputs[room.name] || 0) - 1
+											)
+										)
 									}
-									disabled={(inputs[room.name] || 0) <= room.min}>
+									disabled={(inputs[room.name] || 0) <= room.min}
+								>
 									<Minus className="h-3 w-3" />
 								</Button>
 								<Input
 									type="number"
 									value={inputs[room.name] || 0}
-									onChange={(e: any) => handleNumberInput(room.name, e.target.value)}
+									onChange={(e: any) =>
+										handleNumberInput(room.name, e.target.value)
+									}
 									onFocus={() => setFocusedInput(room.name)}
 									onBlur={() => setFocusedInput(null)}
 									className="h-10 w-24 text-center border-x-0 focus:ring-0 bg-foreground/5 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none font-medium mx-2"
@@ -139,9 +147,16 @@ export function RoomSelector({
 									size="icon"
 									className="h-10 w-10 rounded-r-lg border-l-0 bg-foreground/5 hover:bg-foreground/10 transition-colors"
 									onClick={() =>
-										onChange(room.name, Math.min(room.max, (inputs[room.name] || 0) + 1))
+										onChange(
+											room.name,
+											Math.min(
+												room.max,
+												(inputs[room.name] || 0) + 1
+											)
+										)
 									}
-									disabled={(inputs[room.name] || 0) >= room.max}>
+									disabled={(inputs[room.name] || 0) >= room.max}
+								>
 									<Plus className="h-3 w-3" />
 								</Button>
 							</div>

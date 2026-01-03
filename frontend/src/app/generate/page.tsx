@@ -156,7 +156,8 @@ const FloorPlanCreator = () => {
 			console.log("========================================");
 
 			if (!apiResponse.ok) {
-				let errorMessage = "Unable to generate your floor plan. Please try again.";
+				let errorMessage =
+					"Unable to generate your floor plan. Please try again.";
 				let errorDetails = "";
 
 				try {
@@ -175,14 +176,16 @@ const FloorPlanCreator = () => {
 							"Invalid floor plan parameters. Please check your dimensions and room counts.";
 						break;
 					case 401:
-						errorMessage = "Authentication required. Please log in to continue.";
+						errorMessage =
+							"Authentication required. Please log in to continue.";
 						break;
 					case 403:
 						errorMessage =
 							"Access denied. You don't have permission to generate floor plans.";
 						break;
 					case 404:
-						errorMessage = "Floor plan generation service is currently unavailable.";
+						errorMessage =
+							"Floor plan generation service is currently unavailable.";
 						break;
 					case 429:
 						errorMessage =
@@ -357,9 +360,13 @@ const FloorPlanCreator = () => {
 			// Convert current display values back to meters before saving
 			const dataToSave = {
 				width:
-					selectedUnit === "ft²" ? apiResponse.width / 3.28084 : apiResponse.width,
+					selectedUnit === "ft²"
+						? apiResponse.width / 3.28084
+						: apiResponse.width,
 				length:
-					selectedUnit === "ft²" ? apiResponse.length / 3.28084 : apiResponse.length,
+					selectedUnit === "ft²"
+						? apiResponse.length / 3.28084
+						: apiResponse.length,
 				bedrooms: apiResponse.bedrooms,
 				bathrooms: apiResponse.bathrooms,
 				kitchens: apiResponse.kitchens,
@@ -374,9 +381,7 @@ const FloorPlanCreator = () => {
 				generatedAt: new Date().toISOString(),
 				message: `Floor plan generated for ${apiResponse.width.toFixed(
 					1
-				)} x ${apiResponse.length.toFixed(1)} ${
-					selectedUnit === "ft²" ? "ft" : "m"
-				} area`,
+				)} x ${apiResponse.length.toFixed(1)} ${selectedUnit === "ft²" ? "ft" : "m"} area`,
 				imageUrl: apiResponse.floorPlanImageCloudinaryUrl || null,
 			};
 

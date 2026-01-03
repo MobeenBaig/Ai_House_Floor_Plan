@@ -27,7 +27,8 @@ export function FormError({ message, className }: FormErrorProps) {
 				},
 			}}
 			exit={{ opacity: 0, y: -5, height: 0 }}
-			className={cn("flex items-center gap-1.5 mt-1.5", className)}>
+			className={cn("flex items-center gap-1.5 mt-1.5", className)}
+		>
 			<AlertCircle className="h-3.5 w-3.5 text-red-500 flex-shrink-0" />
 			<span className="text-xs text-red-600 dark:text-red-400">{message}</span>
 		</motion.div>

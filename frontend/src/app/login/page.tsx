@@ -309,7 +309,8 @@ const LoginPage: React.FC = () => {
 					variants={pageVariants}
 					initial="initial"
 					animate="animate"
-					exit="exit">
+					exit="exit"
+				>
 					{/* Left side - Illustration */}
 					<div className="w-full md:w-1/2 bg-gradient-to-br from-purple-500 to-cyan-500 dark:from-indigo-600 dark:to-purple-800 p-4 sm:p-6 md:p-8 lg:p-12 flex flex-col justify-between relative order-1 md:order-1 min-h-[250px] sm:min-h-[300px] md:min-h-0">
 						<div className="absolute inset-0 overflow-hidden">
@@ -317,16 +318,19 @@ const LoginPage: React.FC = () => {
 							<div className="absolute inset-0 opacity-20">
 								<div
 									className="absolute top-0 right-0 w-1/2 h-1/2 bg-pink-400 dark:bg-fuchsia-700 rounded-full filter blur-[120px] animate-pulse"
-									style={{ animationDuration: "8s" }}></div>
+									style={{ animationDuration: "8s" }}
+								></div>
 								<div
 									className="absolute bottom-0 left-0 w-1/2 h-1/2 bg-blue-400 dark:bg-blue-800 rounded-full filter blur-[120px] animate-pulse"
-									style={{ animationDuration: "10s" }}></div>
+									style={{ animationDuration: "10s" }}
+								></div>
 								<div
 									className="absolute top-1/3 left-1/4 w-1/4 h-1/4 bg-cyan-400 dark:bg-cyan-800 rounded-full filter blur-[90px] animate-pulse"
 									style={{
 										animationDuration: "7s",
 										animationDelay: "1s",
-									}}></div>
+									}}
+								></div>
 							</div>
 
 							{/* Grid overlay */}
@@ -336,9 +340,15 @@ const LoginPage: React.FC = () => {
 									viewBox="0 0 100 100"
 									preserveAspectRatio="none"
 									fill="none"
-									xmlns="http://www.w3.org/2000/svg">
+									xmlns="http://www.w3.org/2000/svg"
+								>
 									<defs>
-										<pattern id="grid" width="8" height="8" patternUnits="userSpaceOnUse">
+										<pattern
+											id="grid"
+											width="8"
+											height="8"
+											patternUnits="userSpaceOnUse"
+										>
 											<path
 												d="M 8 0 L 0 0 0 8"
 												fill="none"
@@ -379,7 +389,8 @@ const LoginPage: React.FC = () => {
 							className="relative z-10"
 							initial={{ opacity: 0, y: 20 }}
 							animate={{ opacity: 1, y: 0 }}
-							transition={{ delay: 0.2, duration: 0.5 }}>
+							transition={{ delay: 0.2, duration: 0.5 }}
+						>
 							<div className="relative mb-4 sm:mb-8 overflow-visible">
 								<div className="absolute -inset-1 bg-white/20 dark:bg-white/10 rounded-lg blur"></div>
 								<Logo
@@ -392,8 +403,8 @@ const LoginPage: React.FC = () => {
 								Welcome back to FloorPlanAI
 							</h1>
 							<p className="text-white/90 dark:text-white/80 drop-shadow-sm text-xs sm:text-sm md:text-base">
-								Sign in to access your custom floor plans and continue designing your
-								dream home.
+								Sign in to access your custom floor plans and continue
+								designing your dream home.
 							</p>
 						</motion.div>
 
@@ -416,16 +427,20 @@ const LoginPage: React.FC = () => {
 									animation: isGoogleHovered
 										? "gradientShift 3s ease infinite, glow 1.5s ease-in-out infinite"
 										: "none",
-								}}>
+								}}
+							>
 								{/* Animated background */}
 								<div
 									className="absolute inset-0 bg-gradient-to-r from-white/10 via-white/20 to-white/10 dark:from-white/5 dark:via-white/15 dark:to-white/5"
 									style={{
 										backgroundSize: "200% 100%",
-										animation: isGoogleHovered ? "shimmer 2s infinite linear" : "none",
+										animation: isGoogleHovered
+											? "shimmer 2s infinite linear"
+											: "none",
 										opacity: isGoogleHovered ? 1 : 0,
 										transition: "opacity 0.3s ease",
-									}}></div>
+									}}
+								></div>
 
 								{/* Google icon with enhanced animation */}
 								<motion.div
@@ -434,11 +449,12 @@ const LoginPage: React.FC = () => {
 											? {
 													rotate: [0, -5, 5, -5, 0],
 													scale: [1, 1.1, 1, 1.1, 1],
-											  }
+												}
 											: {}
 									}
 									transition={{ duration: 0.5, ease: "easeInOut" }}
-									className="flex items-center justify-center relative">
+									className="flex items-center justify-center relative"
+								>
 									<motion.div
 										className="absolute inset-0 bg-white/20 rounded-full"
 										initial={{ scale: 0, opacity: 0 }}
@@ -451,7 +467,8 @@ const LoginPage: React.FC = () => {
 									/>
 									<svg
 										className="h-4 w-4 sm:h-5 sm:w-5 relative z-10"
-										viewBox="0 0 24 24">
+										viewBox="0 0 24 24"
+									>
 										<path
 											d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
 											fill="#4285F4"
@@ -485,19 +502,26 @@ const LoginPage: React.FC = () => {
 												? {
 														scale: [1, 1.05, 1, 1.05, 1],
 														x: [0, 2, 0, 2, 0],
-												  }
+													}
 												: { scale: 1, x: 0 }
 										}
 										transition={{
 											duration: 1,
-											repeat: isGoogleHovered ? Number.POSITIVE_INFINITY : 0,
+											repeat: isGoogleHovered
+												? Number.POSITIVE_INFINITY
+												: 0,
 											repeatType: "loop",
-										}}>
+										}}
+									>
 										Continue with Google
 										<motion.span
 											className="absolute bottom-0 left-0 w-full h-0.5 bg-white/60"
 											initial={{ scaleX: 0, originX: 0 }}
-											animate={isGoogleHovered ? { scaleX: 1 } : { scaleX: 0 }}
+											animate={
+												isGoogleHovered
+													? { scaleX: 1 }
+													: { scaleX: 0 }
+											}
 											transition={{ duration: 0.3 }}
 										/>
 									</motion.span>
@@ -512,9 +536,13 @@ const LoginPage: React.FC = () => {
 							className="max-w-md mx-auto relative z-10 flex flex-col justify-between h-full"
 							initial={{ opacity: 0 }}
 							animate={{ opacity: 1 }}
-							transition={{ delay: 0.3, duration: 0.5 }}>
+							transition={{ delay: 0.3, duration: 0.5 }}
+						>
 							<div>
-								<motion.div variants={itemVariants} className="text-center mb-6">
+								<motion.div
+									variants={itemVariants}
+									className="text-center mb-6"
+								>
 									<h1 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
 										Welcome back
 									</h1>
@@ -524,28 +552,38 @@ const LoginPage: React.FC = () => {
 								</motion.div>
 
 								<form onSubmit={handleSubmit}>
-									<motion.div variants={itemVariants} className="space-y-4">
+									<motion.div
+										variants={itemVariants}
+										className="space-y-4"
+									>
 										{/* Email field */}
 										<div className="space-y-1 sm:space-y-2">
 											<Label
 												htmlFor="email"
-												className="text-sm font-medium text-slate-700 dark:text-slate-300">
+												className="text-sm font-medium text-slate-700 dark:text-slate-300"
+											>
 												Email
 											</Label>
 											<ErrorHighlight
 												isError={!!fieldErrors.email}
 												errorMessage={fieldErrors.email}
-												className="w-full">
+												className="w-full"
+											>
 												<div className="relative">
 													<Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 sm:h-5 w-4 sm:w-5 text-slate-400" />
 													<Input
 														id="email"
 														type="email"
 														value={email}
-														onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
+														onChange={(
+															e: React.ChangeEvent<HTMLInputElement>
+														) => {
 															setEmail(e.target.value);
 															if (fieldErrors.email)
-																setFieldErrors({ ...fieldErrors, email: "" });
+																setFieldErrors({
+																	...fieldErrors,
+																	email: "",
+																});
 														}}
 														placeholder="name@example.com"
 														className={`pl-9 sm:pl-10 h-10 sm:h-12 rounded-xl border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 focus:ring-purple-500 ${
@@ -563,7 +601,8 @@ const LoginPage: React.FC = () => {
 											<div className="flex items-center justify-between">
 												<Label
 													htmlFor="password"
-													className="text-sm font-medium text-slate-700 dark:text-slate-300">
+													className="text-sm font-medium text-slate-700 dark:text-slate-300"
+												>
 													Password
 												</Label>
 												{/* <span className="text-xs text-purple-600 dark:text-purple-400 hover:text-purple-500 dark:hover:text-purple-300 cursor-pointer">
@@ -574,17 +613,29 @@ const LoginPage: React.FC = () => {
 												<ErrorHighlight
 													isError={!!fieldErrors.password}
 													errorMessage={fieldErrors.password}
-													className="flex-grow w-full">
+													className="flex-grow w-full"
+												>
 													<div className="relative">
 														<Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 sm:h-5 w-4 sm:w-5 text-slate-400" />
 														<Input
 															id="password"
-															type={showPassword ? "text" : "password"}
+															type={
+																showPassword
+																	? "text"
+																	: "password"
+															}
 															value={password}
-															onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
-																setPassword(e.target.value);
+															onChange={(
+																e: React.ChangeEvent<HTMLInputElement>
+															) => {
+																setPassword(
+																	e.target.value
+																);
 																if (fieldErrors.password)
-																	setFieldErrors({ ...fieldErrors, password: "" });
+																	setFieldErrors({
+																		...fieldErrors,
+																		password: "",
+																	});
 															}}
 															placeholder="••••••••"
 															className={`pl-9 sm:pl-10 pr-10 h-10 sm:h-12 rounded-xl border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 focus:ring-purple-500 ${
@@ -598,7 +649,10 @@ const LoginPage: React.FC = () => {
 												<button
 													type="button"
 													className="text-black bg-purple-500/10 dark:text-white dark:bg-purple-500/10 p-2 sm:p-2.5 rounded hover:opacity-90 transition-colors h-10 w-10 sm:h-11 sm:w-11 flex items-center justify-center flex-shrink-0"
-													onClick={() => setShowPassword(!showPassword)}>
+													onClick={() =>
+														setShowPassword(!showPassword)
+													}
+												>
 													{showPassword ? (
 														<EyeOff className="h-4 sm:h-5 w-4 sm:w-5" />
 													) : (
@@ -621,24 +675,29 @@ const LoginPage: React.FC = () => {
 											<div className="flex items-center space-x-2">
 												<Label
 													htmlFor="remember"
-													className="text-sm text-slate-600 dark:text-slate-400">
+													className="text-sm text-slate-600 dark:text-slate-400"
+												>
 													Remember me
 												</Label>
-												{rememberMe && localStorage.getItem("rememberedEmail") && (
-													<span className="text-xs text-green-600 dark:text-green-400 flex items-center">
-														<svg
-															className="w-3 h-3 mr-1"
-															fill="currentColor"
-															viewBox="0 0 20 20">
-															<path
-																fillRule="evenodd"
-																d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-																clipRule="evenodd"
-															/>
-														</svg>
-														Saved
-													</span>
-												)}
+												{rememberMe &&
+													localStorage.getItem(
+														"rememberedEmail"
+													) && (
+														<span className="text-xs text-green-600 dark:text-green-400 flex items-center">
+															<svg
+																className="w-3 h-3 mr-1"
+																fill="currentColor"
+																viewBox="0 0 20 20"
+															>
+																<path
+																	fillRule="evenodd"
+																	d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+																	clipRule="evenodd"
+																/>
+															</svg>
+															Saved
+														</span>
+													)}
 											</div>
 										</div>
 									</motion.div>
@@ -648,25 +707,34 @@ const LoginPage: React.FC = () => {
 										<motion.div
 											initial={{ opacity: 0, y: 10 }}
 											animate={{ opacity: 1, y: 0 }}
-											className="mt-4 p-3 bg-red-500/20 text-red-400 text-sm rounded-lg">
+											className="mt-4 p-3 bg-red-500/20 text-red-400 text-sm rounded-lg"
+										>
 											{errorMsg}
 										</motion.div>
 									)}
 
 									{/* Submit button */}
-									<motion.div variants={itemVariants} className="mt-4 sm:mt-6">
+									<motion.div
+										variants={itemVariants}
+										className="mt-4 sm:mt-6"
+									>
 										<Button
 											type="submit"
 											className="w-full bg-purple-600 hover:bg-purple-700 text-white py-1 sm:py-2 rounded-xl flex items-center justify-center gap-1 sm:gap-2 h-10 sm:h-12 transition-all duration-300 hover:shadow-lg hover:shadow-purple-500/20"
-											disabled={isLoading}>
+											disabled={isLoading}
+										>
 											{isLoading ? (
 												<div className="flex items-center gap-1 sm:gap-2">
 													<div className="h-3 w-3 sm:h-4 sm:w-4 rounded-full border-2 border-white border-t-transparent animate-spin"></div>
-													<span className="text-sm sm:text-base">Signing in...</span>
+													<span className="text-sm sm:text-base">
+														Signing in...
+													</span>
 												</div>
 											) : (
 												<div className="flex items-center gap-1 sm:gap-2">
-													<span className="text-sm sm:text-base">Sign in</span>
+													<span className="text-sm sm:text-base">
+														Sign in
+													</span>
 													<ArrowRight className="h-3 w-3 sm:h-4 " />
 												</div>
 											)}
@@ -675,7 +743,10 @@ const LoginPage: React.FC = () => {
 								</form>
 							</div>
 
-							<motion.div variants={itemVariants} className="mt-4 sm:mt-8 text-center">
+							<motion.div
+								variants={itemVariants}
+								className="mt-4 sm:mt-8 text-center"
+							>
 								<div className="relative">
 									<div className="relative flex justify-center">
 										<span className="bg-transparent px-4 text-xs text-slate-500 dark:text-slate-400">
@@ -687,7 +758,8 @@ const LoginPage: React.FC = () => {
 								<Button
 									variant="link"
 									onClick={() => router.push("/signup")}
-									className="text-sm text-purple-600 dark:text-purple-400 font-medium hover:underline">
+									className="text-sm text-purple-600 dark:text-purple-400 font-medium hover:underline"
+								>
 									Create an account
 								</Button>
 							</motion.div>

@@ -230,21 +230,30 @@ export default function Signup() {
 				isValid = false;
 			} else {
 				// Check that password has sufficient non-whitespace characters
-				const nonWhitespaceChars = trimmedPassword.replace(/\s/g, '').length;
+				const nonWhitespaceChars = trimmedPassword.replace(/\s/g, "").length;
 				if (nonWhitespaceChars < 6) {
-					errors.password = "Password must contain at least 6 non-whitespace characters";
+					errors.password =
+						"Password must contain at least 6 non-whitespace characters";
 					isValid = false;
 				}
 			}
 
 			if (/^\s+$/.test(formData.password)) {
-				errors.password = "Password cannot contain only spaces or whitespace characters";
+				errors.password =
+					"Password cannot contain only spaces or whitespace characters";
 				isValid = false;
 			} else {
 				// Check for common weak passwords
-				const weakPasswords = ['password', '12345678', 'qwerty', 'abc123', 'password123'];
+				const weakPasswords = [
+					"password",
+					"12345678",
+					"qwerty",
+					"abc123",
+					"password123",
+				];
 				if (weakPasswords.includes(trimmedPassword.toLowerCase())) {
-					errors.password = "Password is too weak. Please choose a stronger password";
+					errors.password =
+						"Password is too weak. Please choose a stronger password";
 					isValid = false;
 				}
 			}
@@ -338,7 +347,7 @@ export default function Signup() {
 	const calculatePasswordStrength = (password: string) => {
 		if (!password) return 0;
 
-		const nonWhitespaceChars = password.replace(/\s/g, '').length;
+		const nonWhitespaceChars = password.replace(/\s/g, "").length;
 		if (nonWhitespaceChars < 6) return 0;
 
 		let strength = 0;
@@ -454,21 +463,28 @@ export default function Signup() {
 					variants={pageVariants}
 					initial="initial"
 					animate="animate"
-					exit="exit">
+					exit="exit"
+				>
 					{/* Left side - Form */}
 					<div className="w-full md:w-1/2 bg-white/5 dark:bg-white/5 backdrop-blur-xl border-r border-white/10 dark:border-white/10 p-6 sm:p-8 md:p-10 lg:p-12 order-2 md:order-1 relative">
 						<motion.div
 							className="max-w-md mx-auto relative z-10 flex flex-col justify-between h-full"
 							initial={{ opacity: 0 }}
 							animate={{ opacity: 1 }}
-							transition={{ delay: 0.3, duration: 0.5 }}>
+							transition={{ delay: 0.3, duration: 0.5 }}
+						>
 							{/* Form content */}
 							<div className="">
-								<motion.div variants={itemVariants} className="mb-4 sm:mb-6">
+								<motion.div
+									variants={itemVariants}
+									className="mb-4 sm:mb-6"
+								>
 									<div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2">
 										<div>
 											<h1 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
-												{currentStep === 1 ? "Create your account" : "Set up your password"}
+												{currentStep === 1
+													? "Create your account"
+													: "Set up your password"}
 											</h1>
 											<p className="text-slate-500 dark:text-slate-400 text-sm mt-1">
 												{currentStep === 1
@@ -477,15 +493,18 @@ export default function Signup() {
 											</p>
 										</div>
 										<div className="flex items-center gap-1 mt-2 sm:mt-0">
-											{Array.from({ length: totalSteps }).map((_, index) => (
-												<div
-													key={index}
-													className={`h-2 w-6 sm:w-8 rounded-full transition-colors duration-300 ${
-														index + 1 <= currentStep
-															? "bg-purple-600"
-															: "bg-slate-200 dark:bg-slate-700"
-													}`}></div>
-											))}
+											{Array.from({ length: totalSteps }).map(
+												(_, index) => (
+													<div
+														key={index}
+														className={`h-2 w-6 sm:w-8 rounded-full transition-colors duration-300 ${
+															index + 1 <= currentStep
+																? "bg-purple-600"
+																: "bg-slate-200 dark:bg-slate-700"
+														}`}
+													></div>
+												)
+											)}
 										</div>
 									</div>
 								</motion.div>
@@ -497,18 +516,23 @@ export default function Signup() {
 											initial="hidden"
 											animate="visible"
 											exit="exit"
-											className="space-y-2">
+											className="space-y-2"
+										>
 											<div className="gap-4">
 												<div className="space-y-1 sm:space-y-2">
 													<Label
 														htmlFor="firstName"
-														className="text-sm font-medium text-slate-700 dark:text-slate-300">
+														className="text-sm font-medium text-slate-700 dark:text-slate-300"
+													>
 														First Name
 													</Label>
 													<ErrorHighlight
 														isError={!!fieldErrors.firstName}
-														errorMessage={fieldErrors.firstName}
-														className="">
+														errorMessage={
+															fieldErrors.firstName
+														}
+														className=""
+													>
 														<div className="relative">
 															<User className="absolute left-3 top-1/2 -translate-y-1/2 h-4 sm:h-5 w-4 sm:w-5 text-slate-400" />
 															<Input
@@ -530,13 +554,17 @@ export default function Signup() {
 												<div className="space-y-1 sm:space-y-2">
 													<Label
 														htmlFor="lastName"
-														className="text-sm font-medium text-slate-700 dark:text-slate-300">
+														className="text-sm font-medium text-slate-700 dark:text-slate-300"
+													>
 														Last Name
 													</Label>
 													<ErrorHighlight
 														isError={!!fieldErrors.lastName}
-														errorMessage={fieldErrors.lastName}
-														className="">
+														errorMessage={
+															fieldErrors.lastName
+														}
+														className=""
+													>
 														<div className="relative">
 															<User className="absolute left-3 top-1/2 -translate-y-1/2 h-4 sm:h-5 w-4 sm:w-5 text-slate-400" />
 															<Input
@@ -558,13 +586,15 @@ export default function Signup() {
 											<div className="space-y-1 sm:space-y-2">
 												<Label
 													htmlFor="email"
-													className="text-sm font-medium text-slate-700 dark:text-slate-300">
+													className="text-sm font-medium text-slate-700 dark:text-slate-300"
+												>
 													Email
 												</Label>
 												<ErrorHighlight
 													isError={!!fieldErrors.email}
 													errorMessage={fieldErrors.email}
-													className="mt-1">
+													className="mt-1"
+												>
 													<div className="relative">
 														<Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 sm:h-5 w-4 sm:w-5 text-slate-400" />
 														<Input
@@ -592,24 +622,33 @@ export default function Signup() {
 											initial="hidden"
 											animate="visible"
 											exit="exit"
-											className="space-y-3 sm:space-y-4">
+											className="space-y-3 sm:space-y-4"
+										>
 											<div className="space-y-1 sm:space-y-2">
 												<Label
 													htmlFor="password"
-													className="text-sm font-medium text-slate-700 dark:text-slate-300">
+													className="text-sm font-medium text-slate-700 dark:text-slate-300"
+												>
 													Password
 												</Label>
 												<div className="flex flex-row w-full items-top gap-2">
 													<ErrorHighlight
 														isError={!!fieldErrors.password}
-														errorMessage={fieldErrors.password}
-														className="flex-grow w-full">
+														errorMessage={
+															fieldErrors.password
+														}
+														className="flex-grow w-full"
+													>
 														<div className="relative">
 															<Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 sm:h-5 w-4 sm:w-5 text-slate-400" />
 															<Input
 																id="password"
 																name="password"
-																type={showPassword ? "text" : "password"}
+																type={
+																	showPassword
+																		? "text"
+																		: "password"
+																}
 																value={formData.password}
 																onChange={handleChange}
 																placeholder="••••••••"
@@ -624,7 +663,10 @@ export default function Signup() {
 													<button
 														type="button"
 														className="text-black bg-purple-500/10 dark:text-white dark:bg-purple-500/10 p-2 sm:p-2.5 rounded hover:opacity-90 transition-colors h-10 w-10 sm:h-11 sm:w-11 flex items-center justify-center flex-shrink-0"
-														onClick={() => setShowPassword(!showPassword)}>
+														onClick={() =>
+															setShowPassword(!showPassword)
+														}
+													>
 														{showPassword ? (
 															<EyeOff className="h-4 sm:h-5 w-4 sm:w-5" />
 														) : (
@@ -641,13 +683,20 @@ export default function Signup() {
 												<div className="bg-slate-100 dark:bg-slate-700 h-2 rounded-full overflow-hidden">
 													<div
 														className="bg-purple-600 h-full rounded-full"
-														style={{ width: `${passwordStrength}%` }}></div>
+														style={{
+															width: `${passwordStrength}%`,
+														}}
+													></div>
 												</div>
 												<div className="flex flex-wrap gap-2 mt-1">
 													<div className="flex items-center gap-1 text-xs text-slate-500 dark:text-slate-400">
 														<Check
 															className={`h-3 w-3 ${
-																formData.password && formData.password.replace(/\s/g, '').length >= 6
+																formData.password &&
+																formData.password.replace(
+																	/\s/g,
+																	""
+																).length >= 6
 																	? "text-green-500"
 																	: "text-slate-400"
 															}`}
@@ -657,7 +706,10 @@ export default function Signup() {
 													<div className="flex items-center gap-1 text-xs text-slate-500 dark:text-slate-400">
 														<Check
 															className={`h-3 w-3 ${
-																formData.password && /[A-Z]/.test(formData.password)
+																formData.password &&
+																/[A-Z]/.test(
+																	formData.password
+																)
 																	? "text-green-500"
 																	: "text-slate-400"
 															}`}
@@ -667,7 +719,10 @@ export default function Signup() {
 													<div className="flex items-center gap-1 text-xs text-slate-500 dark:text-slate-400">
 														<Check
 															className={`h-3 w-3 ${
-																formData.password && /[0-9]/.test(formData.password)
+																formData.password &&
+																/[0-9]/.test(
+																	formData.password
+																)
 																	? "text-green-500"
 																	: "text-slate-400"
 															}`}
@@ -678,7 +733,9 @@ export default function Signup() {
 														<Check
 															className={`h-3 w-3 ${
 																formData.password &&
-																/[!@#$%^&*(),.?":{}|<>]/.test(formData.password)
+																/[!@#$%^&*(),.?":{}|<>]/.test(
+																	formData.password
+																)
 																	? "text-green-500"
 																	: "text-slate-400"
 															}`}
@@ -691,21 +748,33 @@ export default function Signup() {
 											<div className="space-y-1 sm:space-y-2">
 												<Label
 													htmlFor="confirmPassword"
-													className="text-sm font-medium text-slate-700 dark:text-slate-300">
+													className="text-sm font-medium text-slate-700 dark:text-slate-300"
+												>
 													Confirm Password
 												</Label>
 												<div className="flex flex-row w-full items-top gap-2">
 													<ErrorHighlight
-														isError={!!fieldErrors.confirmPassword}
-														errorMessage={fieldErrors.confirmPassword}
-														className="flex-grow w-full">
+														isError={
+															!!fieldErrors.confirmPassword
+														}
+														errorMessage={
+															fieldErrors.confirmPassword
+														}
+														className="flex-grow w-full"
+													>
 														<div className="relative">
 															<Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 sm:h-5 w-4 sm:w-5 text-slate-400" />
 															<Input
 																id="confirmPassword"
 																name="confirmPassword"
-																type={showConfirmPassword ? "text" : "password"}
-																value={formData.confirmPassword}
+																type={
+																	showConfirmPassword
+																		? "text"
+																		: "password"
+																}
+																value={
+																	formData.confirmPassword
+																}
 																onChange={handleChange}
 																placeholder="••••••••"
 																className={`pl-9 sm:pl-10 pr-10 h-10 sm:h-12 rounded-xl border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 focus:ring-purple-500 ${
@@ -715,7 +784,8 @@ export default function Signup() {
 																}`}
 															/>
 															{formData.confirmPassword &&
-																formData.password === formData.confirmPassword && (
+																formData.password ===
+																	formData.confirmPassword && (
 																	<div className="absolute right-3 top-1/2 -translate-y-1/2">
 																		<Check className="h-4 sm:h-5 w-4 sm:w-5 text-green-500" />
 																	</div>
@@ -725,7 +795,12 @@ export default function Signup() {
 													<button
 														type="button"
 														className="text-black bg-purple-500/10 dark:text-white dark:bg-purple-500/10 p-2 sm:p-2.5 rounded hover:opacity-90 transition-colors h-10 w-10 sm:h-11 sm:w-11 flex items-center justify-center flex-shrink-0"
-														onClick={() => setShowConfirmPassword(!showConfirmPassword)}>
+														onClick={() =>
+															setShowConfirmPassword(
+																!showConfirmPassword
+															)
+														}
+													>
 														{showConfirmPassword ? (
 															<EyeOff className="h-4 sm:h-5 w-4 sm:w-5" />
 														) : (
@@ -742,35 +817,43 @@ export default function Signup() {
 										<motion.div
 											initial={{ opacity: 0, y: 10 }}
 											animate={{ opacity: 1, y: 0 }}
-											className="mt-4 p-3 bg-red-500/20 text-red-400 text-sm rounded-lg">
+											className="mt-4 p-3 bg-red-500/20 text-red-400 text-sm rounded-lg"
+										>
 											{errorMsg}
 										</motion.div>
 									)}
 
 									<motion.div
 										variants={itemVariants}
-										className="mt-4 sm:mt-6 flex gap-2 sm:gap-3">
+										className="mt-4 sm:mt-6 flex gap-2 sm:gap-3"
+									>
 										{currentStep > 1 && (
 											<Button
 												type="button"
 												onClick={goBack}
-												className="flex-1 bg-slate-100 hover:bg-slate-200 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-800 dark:text-white py-1 sm:py-2 rounded-xl flex items-center justify-center gap-1 sm:gap-2 h-10 sm:h-12 transition-all duration-300">
+												className="flex-1 bg-slate-100 hover:bg-slate-200 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-800 dark:text-white py-1 sm:py-2 rounded-xl flex items-center justify-center gap-1 sm:gap-2 h-10 sm:h-12 transition-all duration-300"
+											>
 												Back
 											</Button>
 										)}
 										<Button
 											type="submit"
 											className="flex-1 bg-purple-600 hover:bg-purple-700 text-white py-1 sm:py-2 rounded-xl flex items-center justify-center gap-1 sm:gap-2 h-10 sm:h-12 transition-all duration-300 hover:shadow-lg hover:shadow-purple-500/20"
-											disabled={isLoading}>
+											disabled={isLoading}
+										>
 											{isLoading ? (
 												<div className="flex items-center gap-1 sm:gap-2">
 													<div className="h-3 w-3 sm:h-4 sm:w-4 rounded-full border-2 border-white border-t-transparent animate-spin"></div>
-													<span className="text-sm sm:text-base">Creating account...</span>
+													<span className="text-sm sm:text-base">
+														Creating account...
+													</span>
 												</div>
 											) : (
 												<div className="flex items-center gap-1 sm:gap-2">
 													<span className="text-sm sm:text-base">
-														{currentStep < totalSteps ? "Continue" : "Create account"}
+														{currentStep < totalSteps
+															? "Continue"
+															: "Create account"}
 													</span>
 													<ArrowRight className="h-3 w-3 sm:h-4 sm:w-4" />
 												</div>
@@ -780,9 +863,11 @@ export default function Signup() {
 								</form>
 							</div>
 
-							<motion.div variants={itemVariants} className="mt-4 text-center">
+							<motion.div
+								variants={itemVariants}
+								className="mt-4 text-center"
+							>
 								<div className="relative">
-									
 									<div className="relative flex justify-center">
 										<span className="bg-transparent px-4 text-xs text-slate-500 dark:text-slate-400">
 											Already have an account?
@@ -796,7 +881,8 @@ export default function Signup() {
 									onClick={(e) => {
 										e.preventDefault();
 										navigateToLogin();
-									}}>
+									}}
+								>
 									Sign in
 								</Link>
 							</motion.div>
@@ -810,16 +896,19 @@ export default function Signup() {
 							<div className="absolute inset-0 opacity-20">
 								<div
 									className="absolute top-0 right-0 w-1/2 h-1/2 bg-pink-400 dark:bg-fuchsia-700 rounded-full filter blur-[120px] animate-pulse"
-									style={{ animationDuration: "8s" }}></div>
+									style={{ animationDuration: "8s" }}
+								></div>
 								<div
 									className="absolute bottom-0 left-0 w-1/2 h-1/2 bg-blue-400 dark:bg-blue-800 rounded-full filter blur-[120px] animate-pulse"
-									style={{ animationDuration: "10s" }}></div>
+									style={{ animationDuration: "10s" }}
+								></div>
 								<div
 									className="absolute top-1/3 left-1/4 w-1/4 h-1/4 bg-cyan-400 dark:bg-cyan-800 rounded-full filter blur-[90px] animate-pulse"
 									style={{
 										animationDuration: "7s",
 										animationDelay: "1s",
-									}}></div>
+									}}
+								></div>
 							</div>
 
 							{/* Grid overlay */}
@@ -829,9 +918,15 @@ export default function Signup() {
 									viewBox="0 0 100 100"
 									preserveAspectRatio="none"
 									fill="none"
-									xmlns="http://www.w3.org/2000/svg">
+									xmlns="http://www.w3.org/2000/svg"
+								>
 									<defs>
-										<pattern id="grid" width="8" height="8" patternUnits="userSpaceOnUse">
+										<pattern
+											id="grid"
+											width="8"
+											height="8"
+											patternUnits="userSpaceOnUse"
+										>
 											<path
 												d="M 8 0 L 0 0 0 8"
 												fill="none"
@@ -872,7 +967,8 @@ export default function Signup() {
 							className="relative z-10"
 							initial={{ opacity: 0, y: 20 }}
 							animate={{ opacity: 1, y: 0 }}
-							transition={{ delay: 0.2, duration: 0.5 }}>
+							transition={{ delay: 0.2, duration: 0.5 }}
+						>
 							<div className="relative mb-4 sm:mb-8 overflow-visible">
 								<div className="absolute -inset-1 bg-white/20 dark:bg-white/10 rounded-lg blur"></div>
 								<Logo
@@ -885,8 +981,8 @@ export default function Signup() {
 								Join FloorPlanAI today
 							</h1>
 							<p className="text-white/90 dark:text-white/80 drop-shadow-sm text-sm sm:text-base">
-								Create your account to start designing your dream home with our
-								AI-powered floor plan generator.
+								Create your account to start designing your dream home
+								with our AI-powered floor plan generator.
 							</p>
 						</motion.div>
 
@@ -909,16 +1005,20 @@ export default function Signup() {
 									animation: isGoogleHovered
 										? "gradientShift 3s ease infinite, glow 1.5s ease-in-out infinite"
 										: "none",
-								}}>
+								}}
+							>
 								{/* Animated background */}
 								<div
 									className="absolute inset-0 bg-gradient-to-r from-white/10 via-white/20 to-white/10 dark:from-white/5 dark:via-white/15 dark:to-white/5"
 									style={{
 										backgroundSize: "200% 100%",
-										animation: isGoogleHovered ? "shimmer 2s infinite linear" : "none",
+										animation: isGoogleHovered
+											? "shimmer 2s infinite linear"
+											: "none",
 										opacity: isGoogleHovered ? 1 : 0,
 										transition: "opacity 0.3s ease",
-									}}></div>
+									}}
+								></div>
 
 								{/* Google icon with enhanced animation */}
 								<motion.div
@@ -927,11 +1027,12 @@ export default function Signup() {
 											? {
 													rotate: [0, -5, 5, -5, 0],
 													scale: [1, 1.1, 1, 1.1, 1],
-											  }
+												}
 											: {}
 									}
 									transition={{ duration: 0.5, ease: "easeInOut" }}
-									className="flex items-center justify-center relative">
+									className="flex items-center justify-center relative"
+								>
 									<motion.div
 										className="absolute inset-0 bg-white/20 rounded-full"
 										initial={{ scale: 0, opacity: 0 }}
@@ -944,7 +1045,8 @@ export default function Signup() {
 									/>
 									<svg
 										className="h-4 w-4 sm:h-5 sm:w-5 relative z-10"
-										viewBox="0 0 24 24">
+										viewBox="0 0 24 24"
+									>
 										<path
 											d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
 											fill="#4285F4"
@@ -978,19 +1080,26 @@ export default function Signup() {
 												? {
 														scale: [1, 1.05, 1, 1.05, 1],
 														x: [0, 2, 0, 2, 0],
-												  }
+													}
 												: { scale: 1, x: 0 }
 										}
 										transition={{
 											duration: 1,
-											repeat: isGoogleHovered ? Number.POSITIVE_INFINITY : 0,
+											repeat: isGoogleHovered
+												? Number.POSITIVE_INFINITY
+												: 0,
 											repeatType: "loop",
-										}}>
+										}}
+									>
 										Continue with Google
 										<motion.span
 											className="absolute bottom-0 left-0 w-full h-0.5 bg-white/60"
 											initial={{ scaleX: 0, originX: 0 }}
-											animate={isGoogleHovered ? { scaleX: 1 } : { scaleX: 0 }}
+											animate={
+												isGoogleHovered
+													? { scaleX: 1 }
+													: { scaleX: 0 }
+											}
 											transition={{ duration: 0.3 }}
 										/>
 									</motion.span>

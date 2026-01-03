@@ -9,8 +9,8 @@
 
 @layer base {
 	:root {
-		--font-sans: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-			sans-serif;
+		--font-sans:
+			"Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 		--font-display: "Segoe UI", "Segoe UI Bold", system-ui, sans-serif;
 	}
 }
@@ -68,7 +68,9 @@
 	}
 	body {
 		@apply bg-background text-foreground font-sans;
-		font-feature-settings: "rlig" 1, "calt" 1;
+		font-feature-settings:
+			"rlig" 1,
+			"calt" 1;
 	}
 	h1,
 	h2,

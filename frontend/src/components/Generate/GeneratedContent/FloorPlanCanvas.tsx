@@ -49,26 +49,28 @@ export function FloorPlanCanvas({
 
 	// Fallback: show placeholder
 	return (
-		<div 
+		<div
 			className="relative w-full bg-white rounded-lg shadow-sm border border-gray-200 flex items-center justify-center"
 			style={{ height: `${height}px` }}
 		>
 			<div className="text-center text-gray-400">
-				<svg 
-					className="mx-auto h-12 w-12 mb-4" 
-					fill="none" 
-					viewBox="0 0 24 24" 
+				<svg
+					className="mx-auto h-12 w-12 mb-4"
+					fill="none"
+					viewBox="0 0 24 24"
 					stroke="currentColor"
 				>
-					<path 
-						strokeLinecap="round" 
-						strokeLinejoin="round" 
-						strokeWidth={2} 
-						d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" 
+					<path
+						strokeLinecap="round"
+						strokeLinejoin="round"
+						strokeWidth={2}
+						d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"
 					/>
 				</svg>
 				<p className="text-lg font-medium">No Floor Plan Generated Yet</p>
-				<p className="text-sm mt-2">Generate a floor plan to see the visualization</p>
+				<p className="text-sm mt-2">
+					Generate a floor plan to see the visualization
+				</p>
 			</div>
 		</div>
 	);

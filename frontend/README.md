@@ -12,78 +12,78 @@ An advanced, production-ready Next.js application for AI-powered floor plan gene
 ## 📖 Table of Contents
 
 - [🎯 Overview](#-overview)
-  - [Core Features](#core-features)
+    - [Core Features](#core-features)
 - [🏗️ Architecture](#️-architecture)
-  - [Data Flow Architecture](#data-flow-architecture)
+    - [Data Flow Architecture](#data-flow-architecture)
 - [🚀 Quick Start](#-quick-start)
-  - [Prerequisites](#prerequisites)
-  - [Installation](#installation)
+    - [Prerequisites](#prerequisites)
+    - [Installation](#installation)
 - [📦 Project Structure](#-project-structure)
 - [🔄 Complete Application Flow](#-complete-application-flow)
-  - [1. Landing Page](#1-landing-page)
-  - [2. Authentication System](#2-authentication-system)
-  - [3. Design Studio](#3-design-studio)
-    - [Floor Plan Input Parameters](#floor-plan-input-parameters)
-    - [Smart Constraint System](#smart-constraint-system)
-    - [Unit Conversion System](#unit-conversion-system)
-    - [Generation Output](#generation-output)
-  - [4. API Integration Architecture](#4-api-integration-architecture)
+    - [1. Landing Page](#1-landing-page)
+    - [2. Authentication System](#2-authentication-system)
+    - [3. Design Studio](#3-design-studio)
+        - [Floor Plan Input Parameters](#floor-plan-input-parameters)
+        - [Smart Constraint System](#smart-constraint-system)
+        - [Unit Conversion System](#unit-conversion-system)
+        - [Generation Output](#generation-output)
+    - [4. API Integration Architecture](#4-api-integration-architecture)
 - [🗄️ Database Schema](#️-database-schema)
-  - [Schema Configuration](#schema-configuration)
-  - [Core Models](#core-models)
-  - [Database Operations](#database-operations)
+    - [Schema Configuration](#schema-configuration)
+    - [Core Models](#core-models)
+    - [Database Operations](#database-operations)
 - [🔧 Configuration](#-configuration)
-  - [Environment Variables](#environment-variables)
-  - [Configuration Details](#configuration-details)
-  - [Next.js Configuration](#nextjs-configuration)
-  - [Tailwind Configuration](#tailwind-configuration)
-  - [TypeScript Configuration](#typescript-configuration)
-  - [Prisma Configuration](#prisma-configuration)
-  - [Design System (CSS Variables)](#design-system-css-variables)
+    - [Environment Variables](#environment-variables)
+    - [Configuration Details](#configuration-details)
+    - [Next.js Configuration](#nextjs-configuration)
+    - [Tailwind Configuration](#tailwind-configuration)
+    - [TypeScript Configuration](#typescript-configuration)
+    - [Prisma Configuration](#prisma-configuration)
+    - [Design System (CSS Variables)](#design-system-css-variables)
 - [🎨 UI/UX Features](#-uiux-features)
-  - [Design System](#design-system)
-  - [Responsive Design](#responsive-design)
-  - [Animation System](#animation-system)
-  - [Accessibility Features](#accessibility-features)
-  - [Dark/Light Theme System](#darklight-theme-system)
+    - [Design System](#design-system)
+    - [Responsive Design](#responsive-design)
+    - [Animation System](#animation-system)
+    - [Accessibility Features](#accessibility-features)
+    - [Dark/Light Theme System](#darklight-theme-system)
 - [🔐 Authentication & Security](#-authentication--security)
-  - [NextAuth.js v4 Integration](#nextauthjs-v4-integration)
-  - [Route Protection](#route-protection)
-  - [Password Security](#password-security)
+    - [NextAuth.js v4 Integration](#nextauthjs-v4-integration)
+    - [Route Protection](#route-protection)
+    - [Password Security](#password-security)
 - [📊 State Management](#-state-management)
-  - [Context Providers](#context-providers)
-  - [Local State Management](#local-state-management)
-  - [Server State](#server-state)
+    - [Context Providers](#context-providers)
+    - [Local State Management](#local-state-management)
+    - [Server State](#server-state)
 - [🔌 API Routes](#-api-routes)
-  - [Authentication](#authentication-nextauthnextauth)
-  - [Floor Plan Generation](#floor-plan-generation-apigenerate)
-  - [Plan Management](#plan-management-apiplans)
-  - [Signup](#signup-apisignup)
+    - [Authentication](#authentication-nextauthnextauth)
+    - [Floor Plan Generation](#floor-plan-generation-apigenerate)
+    - [Plan Management](#plan-management-apiplans)
+    - [Signup](#signup-apisignup)
 - [🧪 Development & Testing](#-development--testing)
-  - [Available Scripts](#available-scripts)
-  - [Development Features](#development-features)
-  - [Testing Strategy](#testing-strategy)
-  - [Debugging](#debugging)
+    - [Available Scripts](#available-scripts)
+    - [Development Features](#development-features)
+    - [Testing Strategy](#testing-strategy)
+    - [Debugging](#debugging)
 - [🚀 Deployment](#-deployment)
-  - [Build Process](#build-process)
-  - [Deployment Platforms](#deployment-platforms)
-  - [Environment Setup](#environment-setup)
-  - [Performance Optimization](#performance-optimization)
-  - [Monitoring & Analytics](#monitoring--analytics)
-  - [Post-Deployment](#post-deployment)
+    - [Build Process](#build-process)
+    - [Deployment Platforms](#deployment-platforms)
+    - [Environment Setup](#environment-setup)
+    - [Performance Optimization](#performance-optimization)
+    - [Monitoring & Analytics](#monitoring--analytics)
+    - [Post-Deployment](#post-deployment)
 - [🐛 Troubleshooting](#-troubleshooting)
-  - [Common Issues](#common-issues)
-  - [Debug Mode](#debug-mode)
-  - [Performance Debugging](#performance-debugging)
-  - [Getting Help](#getting-help)
+    - [Common Issues](#common-issues)
+    - [Debug Mode](#debug-mode)
+    - [Performance Debugging](#performance-debugging)
+    - [Getting Help](#getting-help)
 - [🤝 Contributing](#-contributing)
-  - [Development Workflow](#development-workflow)
-  - [Code Standards](#code-standards)
-  - [Component Guidelines](#component-guidelines)
-  - [Testing Requirements](#testing-requirements)
-  - [Documentation](#documentation)
-  - [Pull Request Guidelines](#pull-request-guidelines)
-  - [Release Process](#release-process)
+    - [Development Workflow](#development-workflow)
+    - [Code Standards](#code-standards)
+    - [Component Guidelines](#component-guidelines)
+    - [Testing Requirements](#testing-requirements)
+    - [Documentation](#documentation)
+    - [Pull Request Guidelines](#pull-request-guidelines)
+    - [Release Process](#release-process)
 - [📄 License](#-license)
 - [🎯 Project Summary](#-project-summary)
 
@@ -195,21 +195,21 @@ The application follows a layered architecture with the following components:
 Before you begin, ensure you have:
 
 - **Node.js** 18.0 or higher ([Download](https://nodejs.org/))
-  ```bash
-  # Check version
-  node --version  # Should be v18.0.0 or higher
-  ```
+    ```bash
+    # Check version
+    node --version  # Should be v18.0.0 or higher
+    ```
 - **npm** 9.0+ or **yarn** 1.22+
-  ```bash
-  # Check version
-  npm --version   # Should be 9.0.0 or higher
-  ```
+    ```bash
+    # Check version
+    npm --version   # Should be 9.0.0 or higher
+    ```
 - **PostgreSQL** database (Supabase recommended)
-  - [Create free account](https://supabase.com)
-  - Get connection strings from project settings
+    - [Create free account](https://supabase.com)
+    - Get connection strings from project settings
 - **Backend API** running on port 8000
-  - See [backend README](../backend/README.md) for setup
-  - Verify: `curl http://localhost:8000/health`
+    - See [backend README](../backend/README.md) for setup
+    - Verify: `curl http://localhost:8000/health`
 
 **Required Accounts:**
 
@@ -368,9 +368,9 @@ NextAuth.js v4 Handler
 2. **Password Creation**: Enforces strong password requirements
 3. **Profile Completion**: firstName, lastName, optional profile picture
 4. **Account Creation**:
-   - Hashes password with bcryptjs (10 salt rounds)
-   - Creates User record in PostgreSQL
-   - Establishes session with NextAuth
+    - Hashes password with bcryptjs (10 salt rounds)
+    - Creates User record in PostgreSQL
+    - Establishes session with NextAuth
 
 **Google OAuth Flow**:
 
@@ -392,8 +392,8 @@ User Clicks "Sign in with Google" →
 - **Token**: Signed JWT with user.id, firstName, lastName, image
 - **Expiry**: Configurable via NEXTAUTH_SECRET
 - **Callbacks**:
-  - `jwt()`: Adds custom fields (firstName, lastName, image) to token
-  - `session()`: Injects token data into session object
+    - `jwt()`: Adds custom fields (firstName, lastName, image) to token
+    - `session()`: Injects token data into session object
 
 **Security Features**:
 
@@ -412,38 +412,38 @@ The design studio accepts the following user inputs for floor plan generation:
 **Dimension Inputs:**
 
 - **Width**: 3m - 30m (10ft - 98ft)
-  - Controls the horizontal dimension of the floor plan
-  - Real-time validation ensures minimum 30m² total area
-  - Supports both metric and imperial units
+    - Controls the horizontal dimension of the floor plan
+    - Real-time validation ensures minimum 30m² total area
+    - Supports both metric and imperial units
 - **Length**: 3m - 30m (10ft - 98ft)
-  - Controls the vertical dimension of the floor plan
-  - Combined with width to calculate total area
-  - Maximum total area: 500m² (5,382 ft²)
+    - Controls the vertical dimension of the floor plan
+    - Combined with width to calculate total area
+    - Maximum total area: 500m² (5,382 ft²)
 
 **Room Count Inputs:**
 
 - **Living Rooms**: 1-2 rooms
-  - Main gathering spaces
-  - Limit adjusts based on total area
+    - Main gathering spaces
+    - Limit adjusts based on total area
 - **Bedrooms**: 1-4 rooms
-  - Private sleeping quarters
-  - Dynamic limits based on area constraints
+    - Private sleeping quarters
+    - Dynamic limits based on area constraints
 - **Bathrooms**: 1-3 rooms
-  - Sanitary facilities
-  - Ratio-based validation with bedrooms
+    - Sanitary facilities
+    - Ratio-based validation with bedrooms
 - **Kitchens**: 1 room (fixed)
-  - Cooking and food preparation area
-  - Always limited to 1 for practical design
+    - Cooking and food preparation area
+    - Always limited to 1 for practical design
 
 **Unit Selection:**
 
 - **Metric (m²)**: Default unit system
-  - Width/Length in meters
-  - Area calculated in square meters
+    - Width/Length in meters
+    - Area calculated in square meters
 - **Imperial (ft²)**: Alternative unit system
-  - Width/Length in feet
-  - Area calculated in square feet
-  - Auto-conversion to metric for backend processing
+    - Width/Length in feet
+    - Area calculated in square feet
+    - Auto-conversion to metric for backend processing
 
 **Quick Presets (Marla System - Pakistani Housing Standard):**
 
@@ -615,10 +615,10 @@ interface FloorPlanOutput {
 - Cloudinary URL used for best performance and CDN delivery
 - Fallback to base64 if Cloudinary upload fails
 - Color-coded rooms for easy identification:
-  - 🟦 **Bedrooms**: Blue (#3B82F6)
-  - 🟨 **Bathrooms**: Yellow (#FCD34D)
-  - 🟩 **Kitchen**: Green (#10B981)
-  - 🟪 **Living Room**: Purple (#8B5CF6)
+    - 🟦 **Bedrooms**: Blue (#3B82F6)
+    - 🟨 **Bathrooms**: Yellow (#FCD34D)
+    - 🟩 **Kitchen**: Green (#10B981)
+    - 🟪 **Living Room**: Purple (#8B5CF6)
 - Room labels with dimensions
 - Connection lines showing room relationships
 
@@ -825,45 +825,39 @@ export async function POST(request: NextRequest) {
 **Data Processing Pipeline**:
 
 1. **Input Validation**:
-
-   - Frontend: TypeScript type checking + constraint validation
-   - Backend: Pydantic model validation
-   - Ensures: width, length, room counts are valid
+    - Frontend: TypeScript type checking + constraint validation
+    - Backend: Pydantic model validation
+    - Ensures: width, length, room counts are valid
 
 2. **Unit Conversion**:
-
-   - Frontend: Always sends meters to backend
-   - Backend: Processes in meters
-   - Display: Converts to selected unit (m²/ft²)
+    - Frontend: Always sends meters to backend
+    - Backend: Processes in meters
+    - Display: Converts to selected unit (m²/ft²)
 
 3. **AI Processing** (Gradio):
-
-   - Receives room requirements
-   - Generates graph-based layout
-   - Returns nodes (rooms) and edges (connections)
+    - Receives room requirements
+    - Generates graph-based layout
+    - Returns nodes (rooms) and edges (connections)
 
 4. **Image Generation** (Matplotlib):
-
-   - Visualizes graph layout
-   - Applies custom styling (colors, labels)
-   - Renders to PNG format
-   - Converts to base64 string
+    - Visualizes graph layout
+    - Applies custom styling (colors, labels)
+    - Renders to PNG format
+    - Converts to base64 string
 
 5. **Cloud Storage** (Cloudinary):
-
-   - Uploads base64 image
-   - Returns optimized URL
-   - Auto-formats to WebP for browsers that support it
+    - Uploads base64 image
+    - Returns optimized URL
+    - Auto-formats to WebP for browsers that support it
 
 6. **Database Persistence** (Prisma):
-
-   - Saves to FloorPlanHistory on user request
-   - Includes: dimensions, room counts, image URL, timestamp
+    - Saves to FloorPlanHistory on user request
+    - Includes: dimensions, room counts, image URL, timestamp
 
 7. **Response Optimization**:
-   - Returns both base64 and Cloudinary URL
-   - Allows immediate display while Cloudinary propagates
-   - Frontend prefers Cloudinary URL for performance
+    - Returns both base64 and Cloudinary URL
+    - Allows immediate display while Cloudinary propagates
+    - Frontend prefers Cloudinary URL for performance
 
 **Error Handling Strategy**:
 
@@ -1209,22 +1203,22 @@ openssl rand -base64 32
 2. Create new project or select existing
 3. Enable Google+ API
 4. Create OAuth 2.0 credentials:
-   - Application type: Web application
-   - Authorized redirect URIs:
-     - `http://localhost:3000/api/auth/callback/google` (dev)
-     - `https://yourdomain.com/api/auth/callback/google` (prod)
+    - Application type: Web application
+    - Authorized redirect URIs:
+        - `http://localhost:3000/api/auth/callback/google` (dev)
+        - `https://yourdomain.com/api/auth/callback/google` (prod)
 5. Copy Client ID and Secret to `.env`
 
 #### Cloudinary Setup
 
 1. Sign up at https://cloudinary.com
 2. Get credentials from Dashboard:
-   - **Cloud Name**: Visible in dashboard (used in frontend)
-   - **API Key**: Settings > Security
-   - **API Secret**: Settings > Security (keep private!)
+    - **Cloud Name**: Visible in dashboard (used in frontend)
+    - **API Key**: Settings > Security
+    - **API Secret**: Settings > Security (keep private!)
 3. Create upload presets:
-   - `profile-images`: For user avatars
-   - `floor-plans`: For generated floor plans
+    - `profile-images`: For user avatars
+    - `floor-plans`: For generated floor plans
 
 **Folder Structure**:
 
@@ -1455,14 +1449,14 @@ if (process.env.NODE_ENV !== "production") {
 **Component Library**:
 
 - **Base**: Radix UI primitives (@radix-ui/react-\*)
-  - Checkbox, Label, Select, Slider, Tabs
-  - Fully accessible (ARIA compliant)
-  - Keyboard navigation support
+    - Checkbox, Label, Select, Slider, Tabs
+    - Fully accessible (ARIA compliant)
+    - Keyboard navigation support
 - **Custom Components**: Built on Radix with Tailwind styling
-  - Button (multiple variants: default, outline, ghost)
-  - Card (header, content, footer sections)
-  - Input (with validation states)
-  - Form components with error handling
+    - Button (multiple variants: default, outline, ghost)
+    - Card (header, content, footer sections)
+    - Input (with validation states)
+    - Form components with error handling
 
 **Icons**:
 
@@ -2430,31 +2424,31 @@ CMD ["node", "server.js"]
 version: "3.8"
 
 services:
- frontend:
-  build:
-   context: .
-   dockerfile: Dockerfile
-  ports:
-   - "3000:3000"
-  environment:
-   - DATABASE_URL=${DATABASE_URL}
-   - DIRECT_URL=${DIRECT_URL}
-   - NEXTAUTH_SECRET=${NEXTAUTH_SECRET}
-   - NEXTAUTH_URL=${NEXTAUTH_URL}
-   - GOOGLE_CLIENT_ID=${GOOGLE_CLIENT_ID}
-   - GOOGLE_CLIENT_SECRET=${GOOGLE_CLIENT_SECRET}
-   - CLOUDINARY_API_KEY=${CLOUDINARY_API_KEY}
-   - CLOUDINARY_API_SECRET=${CLOUDINARY_API_SECRET}
-   - FASTAPI_URL=${FASTAPI_URL}
-  depends_on:
-   - backend
-  restart: unless-stopped
+    frontend:
+        build:
+            context: .
+            dockerfile: Dockerfile
+        ports:
+            - "3000:3000"
+        environment:
+            - DATABASE_URL=${DATABASE_URL}
+            - DIRECT_URL=${DIRECT_URL}
+            - NEXTAUTH_SECRET=${NEXTAUTH_SECRET}
+            - NEXTAUTH_URL=${NEXTAUTH_URL}
+            - GOOGLE_CLIENT_ID=${GOOGLE_CLIENT_ID}
+            - GOOGLE_CLIENT_SECRET=${GOOGLE_CLIENT_SECRET}
+            - CLOUDINARY_API_KEY=${CLOUDINARY_API_KEY}
+            - CLOUDINARY_API_SECRET=${CLOUDINARY_API_SECRET}
+            - FASTAPI_URL=${FASTAPI_URL}
+        depends_on:
+            - backend
+        restart: unless-stopped
 
- backend:
-  image: your-fastapi-backend:latest
-  ports:
-   - "8000:8000"
-  restart: unless-stopped
+    backend:
+        image: your-fastapi-backend:latest
+        ports:
+            - "8000:8000"
+        restart: unless-stopped
 ```
 
 **Build and Run**:
@@ -2475,45 +2469,40 @@ docker-compose up -d
 **Production Checklist**:
 
 1. **Database** ✓
-
-   - [ ] Supabase project created
-   - [ ] Connection pooling enabled
-   - [ ] DATABASE_URL and DIRECT_URL configured
-   - [ ] Prisma migrations applied (`npx prisma migrate deploy`)
+    - [ ] Supabase project created
+    - [ ] Connection pooling enabled
+    - [ ] DATABASE_URL and DIRECT_URL configured
+    - [ ] Prisma migrations applied (`npx prisma migrate deploy`)
 
 2. **Authentication** ✓
-
-   - [ ] NEXTAUTH_SECRET generated (min 32 characters)
-   - [ ] NEXTAUTH_URL set to production domain
-   - [ ] Google OAuth redirect URIs updated
-   - [ ] Secure cookies enabled (`useSecureCookies: true`)
+    - [ ] NEXTAUTH_SECRET generated (min 32 characters)
+    - [ ] NEXTAUTH_URL set to production domain
+    - [ ] Google OAuth redirect URIs updated
+    - [ ] Secure cookies enabled (`useSecureCookies: true`)
 
 3. **Cloud Storage** ✓
-
-   - [ ] Cloudinary account configured
-   - [ ] Upload presets created
-   - [ ] API keys secured in environment variables
+    - [ ] Cloudinary account configured
+    - [ ] Upload presets created
+    - [ ] API keys secured in environment variables
 
 4. **Backend API** ✓
-
-   - [ ] FastAPI deployed and accessible
-   - [ ] FASTAPI_URL points to production endpoint
-   - [ ] CORS configured for frontend domain
-   - [ ] API rate limiting enabled
+    - [ ] FastAPI deployed and accessible
+    - [ ] FASTAPI_URL points to production endpoint
+    - [ ] CORS configured for frontend domain
+    - [ ] API rate limiting enabled
 
 5. **Security** ✓
-
-   - [ ] All secrets rotated for production
-   - [ ] HTTPS enabled
-   - [ ] CORS properly configured
-   - [ ] CSP headers set
-   - [ ] Rate limiting implemented
+    - [ ] All secrets rotated for production
+    - [ ] HTTPS enabled
+    - [ ] CORS properly configured
+    - [ ] CSP headers set
+    - [ ] Rate limiting implemented
 
 6. **Monitoring** ✓
-   - [ ] Error tracking (Sentry, LogRocket)
-   - [ ] Analytics (Google Analytics, Mixpanel)
-   - [ ] Performance monitoring (Vercel Analytics)
-   - [ ] Uptime monitoring (UptimeRobot, Pingdom)
+    - [ ] Error tracking (Sentry, LogRocket)
+    - [ ] Analytics (Google Analytics, Mixpanel)
+    - [ ] Performance monitoring (Vercel Analytics)
+    - [ ] Uptime monitoring (UptimeRobot, Pingdom)
 
 ### Performance Optimization
 
@@ -2521,12 +2510,12 @@ docker-compose up -d
 
 - Automatic route-based splitting
 - Dynamic imports for heavy components:
-  ```typescript
-  const HeavyComponent = dynamic(() => import("./HeavyComponent"), {
-  	loading: () => <Skeleton />,
-  	ssr: false,
-  });
-  ```
+    ```typescript
+    const HeavyComponent = dynamic(() => import("./HeavyComponent"), {
+    	loading: () => <Skeleton />,
+    	ssr: false,
+    });
+    ```
 
 **Image Optimization**:
 
@@ -3035,56 +3024,56 @@ When reporting issues, include:
 
 1. **Fork** the repository
 
-   ```bash
-   # Click "Fork" on GitHub
-   git clone https://github.com/YOUR_USERNAME/ai-house-plans-website.git
-   cd ai-house-plans-website/frontend
-   ```
+    ```bash
+    # Click "Fork" on GitHub
+    git clone https://github.com/YOUR_USERNAME/ai-house-plans-website.git
+    cd ai-house-plans-website/frontend
+    ```
 
 2. **Create** a feature branch
 
-   ```bash
-   git checkout -b feature/amazing-feature
-   # or
-   git checkout -b fix/bug-description
-   ```
+    ```bash
+    git checkout -b feature/amazing-feature
+    # or
+    git checkout -b fix/bug-description
+    ```
 
 3. **Make changes** and test
 
-   ```bash
-   npm run dev  # Start dev server
-   npm run lint  # Check code quality
-   npx tsc --noEmit  # Type check
-   ```
+    ```bash
+    npm run dev  # Start dev server
+    npm run lint  # Check code quality
+    npx tsc --noEmit  # Type check
+    ```
 
 4. **Commit** changes (use Conventional Commits)
 
-   ```bash
-   git add .
-   git commit -m "feat: add amazing feature"
+    ```bash
+    git add .
+    git commit -m "feat: add amazing feature"
 
-   # Commit types:
-   # feat: New feature
-   # fix: Bug fix
-   # docs: Documentation only
-   # style: Code style (formatting, no logic change)
-   # refactor: Code refactoring
-   # perf: Performance improvement
-   # test: Adding tests
-   # chore: Maintenance tasks
-   ```
+    # Commit types:
+    # feat: New feature
+    # fix: Bug fix
+    # docs: Documentation only
+    # style: Code style (formatting, no logic change)
+    # refactor: Code refactoring
+    # perf: Performance improvement
+    # test: Adding tests
+    # chore: Maintenance tasks
+    ```
 
 5. **Push** to branch
 
-   ```bash
-   git push origin feature/amazing-feature
-   ```
+    ```bash
+    git push origin feature/amazing-feature
+    ```
 
 6. **Open** a Pull Request
-   - Go to GitHub repository
-   - Click "Pull Request"
-   - Fill out PR template
-   - Request review
+    - Go to GitHub repository
+    - Click "Pull Request"
+    - Fill out PR template
+    - Request review
 
 ### Code Standards
 

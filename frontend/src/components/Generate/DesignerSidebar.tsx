@@ -173,11 +173,12 @@ export function DesignerSidebar({
 							? { x: 0 }
 							: { x: "100%" }
 						: sidebarOpen
-						? "expanded"
-						: "collapsed"
+							? "expanded"
+							: "collapsed"
 				}
 				transition={{ duration: 0.4, ease: [0.25, 1, 0.5, 1] }}
-				style={isMobile ? { width: mobileWidth } : undefined}>
+				style={isMobile ? { width: mobileWidth } : undefined}
+			>
 				{/* Sticky Header */}
 				<div className="px-4 py-4 sticky top-0 z-10">
 					<div className="flex items-center justify-between">
@@ -195,7 +196,8 @@ export function DesignerSidebar({
 										animate={{ opacity: 1, width: "auto" }}
 										exit={{ opacity: 0, width: 0 }}
 										transition={{ duration: 0.3 }}
-										className="text-xl font-bold bg-gradient-to-r from-purple-500 to-cyan-500 bg-clip-text text-transparent whitespace-nowrap overflow-hidden">
+										className="text-xl font-bold bg-gradient-to-r from-purple-500 to-cyan-500 bg-clip-text text-transparent whitespace-nowrap overflow-hidden"
+									>
 										Floor Plan Designer
 									</motion.h2>
 								)}
@@ -206,7 +208,8 @@ export function DesignerSidebar({
 								variant="ghost"
 								size="icon"
 								onClick={toggleSidebar}
-								className="text-purple-600 dark:text-purple-400 hover:text-purple-700 dark:hover:text-purple-300 hover:bg-purple-500/20 rounded-full">
+								className="text-purple-600 dark:text-purple-400 hover:text-purple-700 dark:hover:text-purple-300 hover:bg-purple-500/20 rounded-full"
+							>
 								<ChevronRight className="h-5 w-5" />
 							</Button>
 						)}
@@ -246,8 +249,11 @@ export function DesignerSidebar({
 													: "bg-foreground/5 text-foreground/70 hover:bg-foreground/10"
 											}`}
 											onClick={() => handleMarlaSelect(key)}
-											aria-pressed={selectedMarla === key}>
-											{key.replace("marla", " Marla").replace("kanal", " Kanal")}
+											aria-pressed={selectedMarla === key}
+										>
+											{key
+												.replace("marla", " Marla")
+												.replace("kanal", " Kanal")}
 										</button>
 									))}
 								</div>
@@ -262,7 +268,8 @@ export function DesignerSidebar({
 												: "bg-foreground/5 text-foreground/70 hover:bg-foreground/10"
 										}`}
 										onClick={() => handleUnitToggle("m²")}
-										aria-pressed={selectedUnit === "m²"}>
+										aria-pressed={selectedUnit === "m²"}
+									>
 										m²
 									</button>
 									<button
@@ -273,14 +280,18 @@ export function DesignerSidebar({
 												: "bg-foreground/5 text-foreground/70 hover:bg-foreground/10"
 										}`}
 										onClick={() => handleUnitToggle("ft²")}
-										aria-pressed={selectedUnit === "ft²"}>
+										aria-pressed={selectedUnit === "ft²"}
+									>
 										ft²
 									</button>
 								</div>
 
 								<div className="space-y-5">
 									<div className="relative">
-										<Label htmlFor="width" className="text-sm mb-2 block">
+										<Label
+											htmlFor="width"
+											className="text-sm mb-2 block"
+										>
 											<span className="text-foreground/60 flex items-center gap-1">
 												<Ruler className="h-3.5 w-3.5" /> Width
 											</span>
@@ -294,29 +305,51 @@ export function DesignerSidebar({
 															focusedInput === "width"
 																? "bg-gradient-to-r from-purple-500/20 to-cyan-500/20 blur-sm"
 																: ""
-														} transition-all duration-300`}></div>
+														} transition-all duration-300`}
+													></div>
 													<div className="relative flex items-center">
 														<Button
 															variant="outline"
 															size="icon"
 															className="h-10 w-10 rounded-l-lg border-r-0 bg-foreground/5 hover:bg-foreground/10 transition-colors"
-															onClick={() => adjustValue("width", false)}
+															onClick={() =>
+																adjustValue(
+																	"width",
+																	false
+																)
+															}
 															disabled={
 																inputs.width <= 6.1 ||
-																(inputs.width - 0.5) * inputs.length < AREA_RANGE.min
-															}>
+																(inputs.width - 0.5) *
+																	inputs.length <
+																	AREA_RANGE.min
+															}
+														>
 															<Minus className="h-3 w-3" />
 														</Button>
 														<Input
 															type="number"
 															value={
-																focusedInput === "width" && widthInput !== ""
+																focusedInput ===
+																	"width" &&
+																widthInput !== ""
 																	? widthInput
-																	: selectedUnit === "ft²"
-																	? (inputs.width * M_TO_FT).toFixed(2)
-																	: inputs.width.toFixed(2)
+																	: selectedUnit ===
+																		  "ft²"
+																		? (
+																				inputs.width *
+																				M_TO_FT
+																			).toFixed(2)
+																		: inputs.width.toFixed(
+																				2
+																			)
 															}
-															onChange={(e: any) => handleNumberInput("width", e.target.value)}
+															onChange={(e: any) =>
+																handleNumberInput(
+																	"width",
+																	e.target.value
+																)
+															}
 															onFocus={() => {
 																setFocusedInput("width");
 																setWidthInput("");
@@ -330,14 +363,29 @@ export function DesignerSidebar({
 																selectedUnit === "ft²"
 																	? Math.max(
 																			6.1 * M_TO_FT,
-																			(AREA_RANGE.min / inputs.length) * M_TO_FT
-																	  )
-																	: Math.max(6.1, AREA_RANGE.min / inputs.length)
+																			(AREA_RANGE.min /
+																				inputs.length) *
+																				M_TO_FT
+																		)
+																	: Math.max(
+																			6.1,
+																			AREA_RANGE.min /
+																				inputs.length
+																		)
 															}
 															max={
 																selectedUnit === "ft²"
-																	? Math.min(328, (AREA_RANGE.max / inputs.length) * M_TO_FT)
-																	: Math.min(100, AREA_RANGE.max / inputs.length)
+																	? Math.min(
+																			328,
+																			(AREA_RANGE.max /
+																				inputs.length) *
+																				M_TO_FT
+																		)
+																	: Math.min(
+																			100,
+																			AREA_RANGE.max /
+																				inputs.length
+																		)
 															}
 															step={0.1}
 														/>
@@ -345,15 +393,22 @@ export function DesignerSidebar({
 															variant="outline"
 															size="icon"
 															className="h-10 w-10 rounded-r-lg border-l-0 bg-foreground/5 hover:bg-foreground/10 transition-colors"
-															onClick={() => adjustValue("width", true)}
+															onClick={() =>
+																adjustValue("width", true)
+															}
 															disabled={
 																inputs.width >= 100 ||
-																(inputs.width + 0.5) * inputs.length > AREA_RANGE.max
-															}>
+																(inputs.width + 0.5) *
+																	inputs.length >
+																	AREA_RANGE.max
+															}
+														>
 															<Plus className="h-3 w-3" />
 														</Button>
 														<span className="ml-1 text-sm text-foreground/60">
-															{selectedUnit === "ft²" ? "ft" : "m"}
+															{selectedUnit === "ft²"
+																? "ft"
+																: "m"}
 														</span>
 													</div>
 												</div>
@@ -363,9 +418,13 @@ export function DesignerSidebar({
 
 									{/* Length Section (similar) */}
 									<div className="relative">
-										<Label htmlFor="length" className="text-sm mb-2 block">
+										<Label
+											htmlFor="length"
+											className="text-sm mb-2 block"
+										>
 											<span className="text-foreground/60 flex items-center gap-1">
-												<Ruler className="h-3.5 w-3.5 rotate-90" /> Length
+												<Ruler className="h-3.5 w-3.5 rotate-90" />{" "}
+												Length
 											</span>
 										</Label>
 
@@ -377,30 +436,51 @@ export function DesignerSidebar({
 															focusedInput === "length"
 																? "bg-gradient-to-r from-cyan-500/20 to-purple-500/20 blur-sm"
 																: ""
-														} transition-all duration-300`}></div>
+														} transition-all duration-300`}
+													></div>
 													<div className="relative flex items-center">
 														<Button
 															variant="outline"
 															size="icon"
 															className="h-10 w-10 rounded-l-lg border-r-0 bg-foreground/5 hover:bg-foreground/10 transition-colors"
-															onClick={() => adjustValue("length", false)}
+															onClick={() =>
+																adjustValue(
+																	"length",
+																	false
+																)
+															}
 															disabled={
 																inputs.length <= 10.29 ||
-																inputs.width * (inputs.length - 0.5) < AREA_RANGE.min
-															}>
+																inputs.width *
+																	(inputs.length -
+																		0.5) <
+																	AREA_RANGE.min
+															}
+														>
 															<Minus className="h-3 w-3" />
 														</Button>
 														<Input
 															type="number"
 															value={
-																focusedInput === "length" && lengthInput !== ""
+																focusedInput ===
+																	"length" &&
+																lengthInput !== ""
 																	? lengthInput
-																	: selectedUnit === "ft²"
-																	? (inputs.length * M_TO_FT).toFixed(2)
-																	: inputs.length.toFixed(2)
+																	: selectedUnit ===
+																		  "ft²"
+																		? (
+																				inputs.length *
+																				M_TO_FT
+																			).toFixed(2)
+																		: inputs.length.toFixed(
+																				2
+																			)
 															}
 															onChange={(e: any) =>
-																handleNumberInput("length", e.target.value)
+																handleNumberInput(
+																	"length",
+																	e.target.value
+																)
 															}
 															onFocus={() => {
 																setFocusedInput("length");
@@ -414,15 +494,31 @@ export function DesignerSidebar({
 															min={
 																selectedUnit === "ft²"
 																	? Math.max(
-																			10.29 * M_TO_FT,
-																			(AREA_RANGE.min / inputs.width) * M_TO_FT
-																	  )
-																	: Math.max(10.29, AREA_RANGE.min / inputs.width)
+																			10.29 *
+																				M_TO_FT,
+																			(AREA_RANGE.min /
+																				inputs.width) *
+																				M_TO_FT
+																		)
+																	: Math.max(
+																			10.29,
+																			AREA_RANGE.min /
+																				inputs.width
+																		)
 															}
 															max={
 																selectedUnit === "ft²"
-																	? Math.min(328, (AREA_RANGE.max / inputs.width) * M_TO_FT)
-																	: Math.min(100, AREA_RANGE.max / inputs.width)
+																	? Math.min(
+																			328,
+																			(AREA_RANGE.max /
+																				inputs.width) *
+																				M_TO_FT
+																		)
+																	: Math.min(
+																			100,
+																			AREA_RANGE.max /
+																				inputs.width
+																		)
 															}
 															step={0.1}
 														/>
@@ -430,15 +526,26 @@ export function DesignerSidebar({
 															variant="outline"
 															size="icon"
 															className="h-10 w-10 rounded-r-lg border-l-0 bg-foreground/5 hover:bg-foreground/10 transition-colors"
-															onClick={() => adjustValue("length", true)}
+															onClick={() =>
+																adjustValue(
+																	"length",
+																	true
+																)
+															}
 															disabled={
 																inputs.length >= 100 ||
-																inputs.width * (inputs.length + 0.5) > AREA_RANGE.max
-															}>
+																inputs.width *
+																	(inputs.length +
+																		0.5) >
+																	AREA_RANGE.max
+															}
+														>
 															<Plus className="h-3 w-3" />
 														</Button>
 														<span className="ml-1 text-sm text-foreground/60">
-															{selectedUnit === "ft²" ? "ft" : "m"}
+															{selectedUnit === "ft²"
+																? "ft"
+																: "m"}
 														</span>
 													</div>
 												</div>
@@ -461,7 +568,9 @@ export function DesignerSidebar({
 												let area;
 												if (selectedMarla) {
 													const size =
-														MARLA_SIZES[selectedMarla as keyof typeof MARLA_SIZES];
+														MARLA_SIZES[
+															selectedMarla as keyof typeof MARLA_SIZES
+														];
 													area = size.width * size.length;
 												} else {
 													area = inputs.width * inputs.length;
@@ -511,7 +620,8 @@ export function DesignerSidebar({
 						<Button
 							onClick={handleSubmit}
 							disabled={isGenerating}
-							className="w-full bg-gradient-to-r from-purple-500 to-cyan-500 hover:from-purple-600 hover:to-cyan-600 text-white rounded-xl py-6 shadow-lg shadow-purple-500/20 hover:shadow-xl hover:shadow-purple-500/30 transition-all duration-300 relative overflow-hidden group">
+							className="w-full bg-gradient-to-r from-purple-500 to-cyan-500 hover:from-purple-600 hover:to-cyan-600 text-white rounded-xl py-6 shadow-lg shadow-purple-500/20 hover:shadow-xl hover:shadow-purple-500/30 transition-all duration-300 relative overflow-hidden group"
+						>
 							<div className="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
 							<div className="absolute inset-0 bg-gradient-to-r from-purple-500/20 to-cyan-500/20 opacity-0 group-hover:opacity-100 blur-md transition-opacity duration-300"></div>
 							{isGenerating ? (
@@ -520,18 +630,21 @@ export function DesignerSidebar({
 										className="h-5 w-5 animate-spin"
 										xmlns="http://www.w3.org/2000/svg"
 										fill="none"
-										viewBox="0 0 24 24">
+										viewBox="0 0 24 24"
+									>
 										<circle
 											className="opacity-25"
 											cx="12"
 											cy="12"
 											r="10"
 											stroke="currentColor"
-											strokeWidth="4"></circle>
+											strokeWidth="4"
+										></circle>
 										<path
 											className="opacity-75"
 											fill="currentColor"
-											d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+											d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+										></path>
 									</svg>
 									<span>Generating Floor Plan...</span>
 								</div>
@@ -552,8 +665,13 @@ export function DesignerSidebar({
 							variant="outline"
 							size="icon"
 							onClick={toggleSidebar}
-							className="h-6 w-6 rounded-full border border-border bg-background shadow-md hover:shadow-lg transition-all relative z-50">
-							{sidebarOpen ? <ChevronRight size={12} /> : <ChevronLeft size={12} />}
+							className="h-6 w-6 rounded-full border border-border bg-background shadow-md hover:shadow-lg transition-all relative z-50"
+						>
+							{sidebarOpen ? (
+								<ChevronRight size={12} />
+							) : (
+								<ChevronLeft size={12} />
+							)}
 						</Button>
 					</div>
 				)}

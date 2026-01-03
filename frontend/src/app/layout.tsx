@@ -26,39 +26,34 @@ export const metadata = {
 		"floor plans, house design, AI architecture, home planning, interior design",
 };
 
-export default function RootLayout({
-	children,
-}: {
-	children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
 	return (
 		// Apply the server-side default theme class to <html> so CSS variables and
 		// utilities that depend on `.dark`/`.light` are present on initial render.
 		<html
 			lang="en"
-			className={`${poppins.variable} ${
-				DEFAULT_THEME === "dark" ? "dark" : DEFAULT_THEME
-			}`}
-			suppressHydrationWarning>
+			className={`${poppins.variable} ${DEFAULT_THEME === "dark" ? "dark" : DEFAULT_THEME}`}
+			suppressHydrationWarning
+		>
 			{/* Inline script runs before React hydration and sets the theme from localStorage
-          if available. This eliminates the visual flicker when users have a saved
-          preference. */}
+				if available. This eliminates the visual flicker when users have a saved
+				preference. */}
 			<head />
 			<body className="antialiased font-sans">
 				<script
 					dangerouslySetInnerHTML={{
 						__html: `
-          (function(){
-            try {
-              var key = 'ai-floorplan-theme';
-              var theme = localStorage.getItem(key);
-              if(theme){
-                document.documentElement.classList.remove('light','dark');
-                document.documentElement.classList.add(theme);
-              }
-            } catch (e) { /* ignore */ }
-          })();
-        `,
+						(function(){
+							try {
+							var key = 'ai-floorplan-theme';
+							var theme = localStorage.getItem(key);
+							if(theme){
+								document.documentElement.classList.remove('light','dark');
+								document.documentElement.classList.add(theme);
+							}
+							} catch (e) { /* ignore */ }
+						})();
+						`,
 					}}
 				/>
 
@@ -67,7 +62,8 @@ export default function RootLayout({
 						attribute="class"
 						defaultTheme={DEFAULT_THEME}
 						enableSystem={false}
-						storageKey="ai-floorplan-theme">
+						storageKey="ai-floorplan-theme"
+					>
 						<SidebarProvider>
 							<Header />
 							<main>{children}</main>

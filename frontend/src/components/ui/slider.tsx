@@ -9,7 +9,8 @@ const Slider = React.forwardRef<any, any>(({ className, ...props }, ref) => (
 			"relative flex w-full touch-none select-none items-center",
 			className
 		)}
-		{...props}>
+		{...props}
+	>
 		<SliderPrimitive.Track className="relative h-2 w-full grow overflow-hidden rounded-full bg-secondary">
 			<SliderPrimitive.Range className="absolute h-full bg-gradient-to-r from-purple-500 to-cyan-500" />
 		</SliderPrimitive.Track>

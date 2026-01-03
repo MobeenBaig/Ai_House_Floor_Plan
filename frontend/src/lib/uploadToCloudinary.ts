@@ -1,4 +1,4 @@
-import cloudinary from './cloudinary';
+import cloudinary from "./cloudinary";
 
 /**
  * Upload an image to Cloudinary from a URL
@@ -7,25 +7,25 @@ import cloudinary from './cloudinary';
  * @returns The secure URL of the uploaded image
  */
 export async function uploadImageFromUrl(
-  imageUrl: string,
-  folder: string = 'profile-images'
+	imageUrl: string,
+	folder: string = "profile-images"
 ): Promise<string> {
-  try {
-    const result = await cloudinary.uploader.upload(imageUrl, {
-      folder: folder,
-      resource_type: 'image',
-      transformation: [
-        { width: 400, height: 400, crop: 'fill', gravity: 'face' },
-        { quality: 'auto' },
-        { fetch_format: 'auto' }
-      ]
-    });
+	try {
+		const result = await cloudinary.uploader.upload(imageUrl, {
+			folder: folder,
+			resource_type: "image",
+			transformation: [
+				{ width: 400, height: 400, crop: "fill", gravity: "face" },
+				{ quality: "auto" },
+				{ fetch_format: "auto" },
+			],
+		});
 
-    return result.secure_url;
-  } catch (error) {
-    console.error('Error uploading image to Cloudinary:', error);
-    throw error;
-  }
+		return result.secure_url;
+	} catch (error) {
+		console.error("Error uploading image to Cloudinary:", error);
+		throw error;
+	}
 }
 
 /**
@@ -35,25 +35,24 @@ export async function uploadImageFromUrl(
  * @returns secure URL of the uploaded image
  */
 export async function uploadBase64Image(
-  base64Data: string,
-  folder: string = 'floorplans'
+	base64Data: string,
+	folder: string = "floorplans"
 ): Promise<string> {
-  try {
-    // If caller passed a raw base64 string (no data: prefix) — try to detect and add data URI
-    const normalized = base64Data.startsWith('data:') ? base64Data : `data:image/png;base64,${base64Data}`;
+	try {
+		// If caller passed a raw base64 string (no data: prefix) — try to detect and add data URI
+		const normalized = base64Data.startsWith("data:")
+			? base64Data
+			: `data:image/png;base64,${base64Data}`;
 
-    const result = await cloudinary.uploader.upload(normalized, {
-      folder,
-      resource_type: 'image',
-      transformation: [
-        { quality: 'auto' },
-        { fetch_format: 'auto' }
-      ]
-    });
+		const result = await cloudinary.uploader.upload(normalized, {
+			folder,
+			resource_type: "image",
+			transformation: [{ quality: "auto" }, { fetch_format: "auto" }],
+		});
 
-    return result.secure_url;
-  } catch (error) {
-    console.error('Error uploading base64 image to Cloudinary:', error);
-    throw error;
-  }
+		return result.secure_url;
+	} catch (error) {
+		console.error("Error uploading base64 image to Cloudinary:", error);
+		throw error;
+	}
 }

@@ -59,7 +59,8 @@ export function Header() {
 				isScrolled
 					? "bg-background/80 backdrop-blur-lg shadow-md"
 					: "bg-transparent backdrop-blur-none shadow-none"
-			}`}>
+			}`}
+		>
 			<div className="mx-auto px-4 py-3">
 				<div className="flex items-center justify-between">
 					{/* Left side - Logo with hamburger menu on mobile */}
@@ -68,7 +69,8 @@ export function Header() {
 
 						<div
 							className="flex items-center gap-2 cursor-pointer group"
-							onClick={handleLogoClick}>
+							onClick={handleLogoClick}
+						>
 							<Logo size="small" className="relative z-10" />
 						</div>
 					</div>
@@ -81,7 +83,8 @@ export function Header() {
 									variant="ghost"
 									size="icon"
 									onClick={toggleTheme}
-									className="relative bg-foreground/5 text-foreground/80 hover:text-foreground hover:bg-foreground/10 rounded-full transition-colors duration-300 z-10">
+									className="relative bg-foreground/5 text-foreground/80 hover:text-foreground hover:bg-foreground/10 rounded-full transition-colors duration-300 z-10"
+								>
 									{theme === "dark" ? (
 										<Sun className="h-5 w-5 max-[425px]:h-4 max-[425px]:w-4" />
 									) : (
@@ -96,7 +99,8 @@ export function Header() {
 							) : (
 								<Button
 									onClick={() => router.push("/login")}
-									className="bg-gradient-to-r from-purple-500 to-cyan-500 hover:from-purple-600 hover:to-cyan-600 text-white rounded-full px-6 shadow-md hover:shadow-lg hover:shadow-purple-500/20 transition-all duration-300 max-[425px]:px-3 max-[425px]:py-1.5 max-[425px]:text-xs">
+									className="bg-gradient-to-r from-purple-500 to-cyan-500 hover:from-purple-600 hover:to-cyan-600 text-white rounded-full px-6 shadow-md hover:shadow-lg hover:shadow-purple-500/20 transition-all duration-300 max-[425px]:px-3 max-[425px]:py-1.5 max-[425px]:text-xs"
+								>
 									Login
 								</Button>
 							)}
@@ -110,7 +114,8 @@ export function Header() {
 								variant="ghost"
 								size="icon"
 								onClick={toggleTheme}
-								className="relative bg-foreground/5 text-foreground/80 hover:text-foreground hover:bg-foreground/10 rounded-full transition-colors duration-300 z-10 max-[425px]:p-1">
+								className="relative bg-foreground/5 text-foreground/80 hover:text-foreground hover:bg-foreground/10 rounded-full transition-colors duration-300 z-10 max-[425px]:p-1"
+							>
 								{theme === "dark" ? (
 									<Sun className="h-5 w-5 max-[425px]:h-4 max-[425px]:w-4" />
 								) : (
@@ -125,7 +130,8 @@ export function Header() {
 						) : (
 							<Button
 								onClick={() => router.push("/login")}
-								className="bg-gradient-to-r from-purple-500 to-cyan-500 hover:from-purple-600 hover:to-cyan-600 text-white rounded-full px-4 py-2 text-sm shadow-md hover:shadow-lg hover:shadow-purple-500/20 transition-all duration-300 max-[425px]:px-3 max-[425px]:py-1 max-[425px]:text-xs">
+								className="bg-gradient-to-r from-purple-500 to-cyan-500 hover:from-purple-600 hover:to-cyan-600 text-white rounded-full px-4 py-2 text-sm shadow-md hover:shadow-lg hover:shadow-purple-500/20 transition-all duration-300 max-[425px]:px-3 max-[425px]:py-1 max-[425px]:text-xs"
+							>
 								Login
 							</Button>
 						)}
@@ -136,8 +142,11 @@ export function Header() {
 								<Button
 									variant="ghost"
 									size="icon"
-									onClick={() => setIsSidebarMenuOpen(!isSidebarMenuOpen)}
-									className="text-purple-600 dark:text-purple-400 hover:text-purple-700 dark:hover:text-purple-300 hover:bg-purple-500/20 rounded-full transition-all duration-300 -mr-1">
+									onClick={() =>
+										setIsSidebarMenuOpen(!isSidebarMenuOpen)
+									}
+									className="text-purple-600 dark:text-purple-400 hover:text-purple-700 dark:hover:text-purple-300 hover:bg-purple-500/20 rounded-full transition-all duration-300 -mr-1"
+								>
 									{isSidebarMenuOpen ? (
 										<X className="h-5 w-5 max-[425px]:h-4 max-[425px]:w-4" />
 									) : (
@@ -152,23 +161,31 @@ export function Header() {
 												initial={{ opacity: 0 }}
 												animate={{ opacity: 1 }}
 												exit={{ opacity: 0 }}
-												onClick={() => setIsSidebarMenuOpen(false)}
+												onClick={() =>
+													setIsSidebarMenuOpen(false)
+												}
 												className="fixed inset-0 top-16 bg-black/20 backdrop-blur-sm z-40"
 											/>
 
 											<motion.div
-												initial={{ opacity: 0, y: -10, scale: 0.95 }}
+												initial={{
+													opacity: 0,
+													y: -10,
+													scale: 0.95,
+												}}
 												animate={{ opacity: 1, y: 0, scale: 1 }}
 												exit={{ opacity: 0, y: -10, scale: 0.95 }}
 												transition={{ duration: 0.2 }}
-												className="absolute right-0 top-12 z-50 w-56 rounded-xl bg-background/95 backdrop-blur-xl border border-foreground/10 shadow-xl overflow-hidden">
+												className="absolute right-0 top-12 z-50 w-56 rounded-xl bg-background/95 backdrop-blur-xl border border-foreground/10 shadow-xl overflow-hidden"
+											>
 												<div className="p-2">
 													<button
 														onClick={() => {
 															toggleHistorySidebar();
 															setIsSidebarMenuOpen(false);
 														}}
-														className="w-full flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-foreground/10 transition-colors text-left group">
+														className="w-full flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-foreground/10 transition-colors text-left group"
+													>
 														<div className="relative">
 															<div className="absolute -inset-1 bg-gradient-to-r from-purple-500/30 to-cyan-500/30 rounded-lg blur-sm opacity-0 group-hover:opacity-100 transition-opacity"></div>
 															<div className="relative h-8 w-8 rounded-lg bg-gradient-to-br from-purple-500/20 to-cyan-500/20 flex items-center justify-center">
@@ -190,7 +207,8 @@ export function Header() {
 															toggleDesignSidebar();
 															setIsSidebarMenuOpen(false);
 														}}
-														className="w-full flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-foreground/10 transition-colors text-left group mt-1">
+														className="w-full flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-foreground/10 transition-colors text-left group mt-1"
+													>
 														<div className="relative">
 															<div className="absolute -inset-1 bg-gradient-to-r from-purple-500/30 to-cyan-500/30 rounded-lg blur-sm opacity-0 group-hover:opacity-100 transition-opacity"></div>
 															<div className="relative h-8 w-8 rounded-lg bg-gradient-to-br from-purple-500/20 to-cyan-500/20 flex items-center justify-center">

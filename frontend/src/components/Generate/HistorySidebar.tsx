@@ -4,13 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import * as React from "react";
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
-import {
-	ChevronLeft,
-	ChevronRight,
-	History,
-	Clock,
-	Trash2,
-} from "lucide-react";
+import { ChevronLeft, ChevronRight, History, Clock, Trash2 } from "lucide-react";
 import { useSession } from "next-auth/react";
 import { cn } from "@/lib/utils";
 import { useSidebar } from "@/contexts/sidebar-context";
@@ -181,11 +175,12 @@ export function HistorySidebar({
 							? { x: 0 }
 							: { x: "-100%" }
 						: isOpen
-						? "expanded"
-						: "collapsed"
+							? "expanded"
+							: "collapsed"
 				}
 				transition={{ duration: 0.4, ease: [0.25, 1, 0.5, 1] }}
-				style={isMobile ? { width: mobileWidth } : undefined}>
+				style={isMobile ? { width: mobileWidth } : undefined}
+			>
 				{/* Sticky Header */}
 				<div className="px-4 py-4 sticky top-0 z-10">
 					<div className="flex items-center justify-between">
@@ -203,7 +198,8 @@ export function HistorySidebar({
 										animate={{ opacity: 1, width: "auto" }}
 										exit={{ opacity: 0, width: 0 }}
 										transition={{ duration: 0.3 }}
-										className="text-xl font-bold bg-gradient-to-r from-purple-500 to-cyan-500 bg-clip-text text-transparent whitespace-nowrap overflow-hidden">
+										className="text-xl font-bold bg-gradient-to-r from-purple-500 to-cyan-500 bg-clip-text text-transparent whitespace-nowrap overflow-hidden"
+									>
 										History
 									</motion.h2>
 								)}
@@ -214,7 +210,8 @@ export function HistorySidebar({
 								variant="ghost"
 								size="icon"
 								onClick={toggleSidebar}
-								className="text-purple-600 dark:text-purple-400 hover:text-purple-700 dark:hover:text-purple-300 hover:bg-purple-500/20 rounded-full">
+								className="text-purple-600 dark:text-purple-400 hover:text-purple-700 dark:hover:text-purple-300 hover:bg-purple-500/20 rounded-full"
+							>
 								<ChevronLeft className="h-5 w-5" />
 							</Button>
 						)}
@@ -234,7 +231,8 @@ export function HistorySidebar({
 									{[1, 2, 3, 4, 5].map((i) => (
 										<div
 											key={i}
-											className="bg-gradient-to-r from-purple-500/10 to-cyan-500/10 rounded-xl p-4 animate-pulse">
+											className="bg-gradient-to-r from-purple-500/10 to-cyan-500/10 rounded-xl p-4 animate-pulse"
+										>
 											<div className="h-4 bg-foreground/10 rounded w-3/4 mb-2"></div>
 											<div className="h-3 bg-foreground/10 rounded w-1/2"></div>
 										</div>
@@ -257,7 +255,8 @@ export function HistorySidebar({
 									{[1, 2, 3, 4, 5].map((i) => (
 										<div
 											key={i}
-											className="bg-gradient-to-r from-purple-500/10 to-cyan-500/10 rounded-xl p-4 animate-pulse">
+											className="bg-gradient-to-r from-purple-500/10 to-cyan-500/10 rounded-xl p-4 animate-pulse"
+										>
 											<div className="h-4 bg-foreground/10 rounded w-3/4 mb-2"></div>
 											<div className="h-3 bg-foreground/10 rounded w-1/2"></div>
 										</div>
@@ -268,7 +267,9 @@ export function HistorySidebar({
 									<div className="mb-4 opacity-50">
 										<History className="h-12 w-12 mx-auto text-foreground/40" />
 									</div>
-									<p className="text-foreground/60 text-sm mb-2">No history yet</p>
+									<p className="text-foreground/60 text-sm mb-2">
+										No history yet
+									</p>
 									<p className="text-foreground/40 text-xs">
 										Create your first floor plan to get started
 									</p>
@@ -286,17 +287,19 @@ export function HistorySidebar({
 												selectedId === item.id
 													? "border-purple-500/50 bg-purple-500/10"
 													: "border-foreground/10 hover:border-foreground/20"
-											}`}>
+											}`}
+										>
 											<div className="flex items-start justify-between mb-2">
 												<h3 className="font-semibold text-foreground/90 text-sm line-clamp-1">
-													{item.title || `${item.width}m × ${item.length}m Floor Plan`}
+													{item.title ||
+														`${item.width}m × ${item.length}m Floor Plan`}
 												</h3>
 												<Clock className="h-3.5 w-3.5 text-foreground/40 flex-shrink-0 ml-2" />
 											</div>
 											<div className="flex items-center justify-between text-xs text-foreground/60">
 												<span>
-													{item.bedrooms}BR • {item.bathrooms}BA •{" "}
-													{item.totalArea.toFixed(0)} m²
+													{item.bedrooms}BR • {item.bathrooms}BA
+													• {item.totalArea.toFixed(0)} m²
 												</span>
 												<span className="text-foreground/40">
 													{formatDate(item.createdAt)}
@@ -320,8 +323,11 @@ export function HistorySidebar({
 												<Button
 													variant="ghost"
 													size="icon"
-													onClick={(e: React.MouseEvent) => handleDeleteHistory(item.id, e)}
-													className="h-6 w-6 opacity-0 group-hover:opacity-100 transition-opacity bg-red-500/10 hover:bg-red-500/20 text-red-500 hover:text-red-600 rounded-lg flex-shrink-0">
+													onClick={(e: React.MouseEvent) =>
+														handleDeleteHistory(item.id, e)
+													}
+													className="h-6 w-6 opacity-0 group-hover:opacity-100 transition-opacity bg-red-500/10 hover:bg-red-500/20 text-red-500 hover:text-red-600 rounded-lg flex-shrink-0"
+												>
 													<Trash2 className="h-3 w-3" />
 												</Button>
 											</div>
@@ -340,8 +346,13 @@ export function HistorySidebar({
 							variant="outline"
 							size="icon"
 							onClick={toggleSidebar}
-							className="h-6 w-6 rounded-full border border-border bg-background shadow-md hover:shadow-lg transition-all relative z-50">
-							{isOpen ? <ChevronLeft size={12} /> : <ChevronRight size={12} />}
+							className="h-6 w-6 rounded-full border border-border bg-background shadow-md hover:shadow-lg transition-all relative z-50"
+						>
+							{isOpen ? (
+								<ChevronLeft size={12} />
+							) : (
+								<ChevronRight size={12} />
+							)}
 						</Button>
 					</div>
 				)}
@@ -367,7 +378,8 @@ export function HistorySidebar({
 								animate={{ opacity: 1, scale: 1, y: 0 }}
 								exit={{ opacity: 0, scale: 0.95, y: 20 }}
 								transition={{ duration: 0.2 }}
-								className="w-full max-w-md">
+								className="w-full max-w-md"
+							>
 								<div className="bg-background/95 backdrop-blur-xl rounded-2xl border border-foreground/10 shadow-2xl overflow-hidden">
 									{/* Header */}
 									<div className="px-6 pt-6 pb-4">
@@ -375,8 +387,9 @@ export function HistorySidebar({
 											Delete floor plan?
 										</h3>
 										<p className="text-sm text-foreground/60 mt-2">
-											This will permanently delete this floor plan from your history. This
-											action cannot be undone.
+											This will permanently delete this floor plan
+											from your history. This action cannot be
+											undone.
 										</p>
 									</div>
 
@@ -385,12 +398,14 @@ export function HistorySidebar({
 										<Button
 											variant="ghost"
 											onClick={cancelDelete}
-											className="flex-1 h-10 rounded-xl bg-foreground/5 hover:bg-foreground/10 text-foreground/80">
+											className="flex-1 h-10 rounded-xl bg-foreground/5 hover:bg-foreground/10 text-foreground/80"
+										>
 											Cancel
 										</Button>
 										<Button
 											onClick={confirmDelete}
-											className="flex-1 h-10 rounded-xl bg-red-500 hover:bg-red-600 text-white">
+											className="flex-1 h-10 rounded-xl bg-red-500 hover:bg-red-600 text-white"
+										>
 											Delete
 										</Button>
 									</div>
