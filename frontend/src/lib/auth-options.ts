@@ -38,28 +38,38 @@ export const authOptions: NextAuthOptions = {
 					where: { email: profile.email },
 				});
 
-				let image = profile.picture;
+				let cloudinaryImageUrl = "";
 
+				// Only upload to Cloudinary if user doesn't exist or doesn't have an image
 				if (!existingUser || !existingUser.image) {
 					try {
 						if (profile.picture) {
-							image = await uploadImageFromUrl(
+							cloudinaryImageUrl = await uploadImageFromUrl(
 								profile.picture,
 								"profile-images"
 							);
 						}
 					} catch (error) {
-						console.error("Failed to upload profile image:", error);
+						console.error(
+							"Error uploading Google profile image to Cloudinary:",
+							error
+						);
+						// Fallback to default image if upload fails
+						cloudinaryImageUrl =
+							"https://png.pngtree.com/png-vector/20250818/ourmid/pngtree-whatsapp-default-profile-photo-vector-png-image_17034397.webp";
 					}
 				} else {
-					image = existingUser.image;
+					// User exists and has an image, use the existing one
+					cloudinaryImageUrl = existingUser.image;
 				}
 
 				return {
 					id: profile.sub,
 					name: profile.name,
 					email: profile.email,
-					image,
+					image: cloudinaryImageUrl, // Cloudinary URL (new or existing)
+					firstName: profile.given_name,
+					lastName: profile.family_name,
 				};
 			},
 		}),
@@ -70,58 +80,92 @@ export const authOptions: NextAuthOptions = {
 				password: { label: "Password", type: "password" },
 			},
 			async authorize(credentials) {
-				if (!credentials?.email || !credentials?.password) {
-					throw new Error("Email and password are required");
+				try {
+					// Validate input credentials
+					if (!credentials?.email || !credentials?.password) {
+						console.log("Missing email or password");
+						return null;
+					}
+
+					// Trim and validate email format
+					const email = credentials.email.trim().toLowerCase();
+					if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+						console.log("Invalid email format");
+						return null;
+					}
+
+					// Find user in database
+					const user = await prisma.user.findUnique({
+						where: { email },
+					});
+
+					if (!user) {
+						console.log("User not found:", email);
+						return null;
+					}
+
+					// Check if user has a password (for OAuth users who might not have one)
+					if (!user.password) {
+						console.log(
+							"User has no password set (likely OAuth user):",
+							email
+						);
+						return null;
+					}
+
+					// Validate password
+					const isPasswordValid = await bcrypt.compare(
+						credentials.password,
+						user.password
+					);
+
+					if (!isPasswordValid) {
+						console.log("Invalid password for user:", email);
+						return null;
+					}
+
+					console.log("Authentication successful for:", email);
+
+					// Return user object in the format NextAuth expects
+					return {
+						id: user.id.toString(), // Ensure ID is a string
+						email: user.email,
+						name:
+							user.firstName && user.lastName
+								? `${user.firstName} ${user.lastName}`
+								: user.name || user.email,
+						firstName: user.firstName || "",
+						lastName: user.lastName || "",
+						image: user.image || null,
+					};
+				} catch (error) {
+					console.error("NextAuth authorize error:", error);
+					// Don't expose internal errors to client
+					return null;
 				}
-
-				const user = await prisma.user.findUnique({
-					where: { email: credentials.email },
-				});
-
-				if (!user || !user.password) {
-					throw new Error("Invalid credentials");
-				}
-
-				const isValidPassword = await bcrypt.compare(
-					credentials.password,
-					user.password
-				);
-
-				if (!isValidPassword) {
-					throw new Error("Invalid credentials");
-				}
-
-				return {
-					id: user.id,
-					email: user.email,
-					name: user.name,
-					image: user.image,
-				};
 			},
 		}),
 	],
-	pages: {
-		signIn: "/login",
-		error: "/login",
-	},
 	session: {
 		strategy: "jwt",
-		maxAge: 30 * 24 * 60 * 60, // 30 days
+	},
+	pages: {
+		signIn: "/login",
 	},
 	callbacks: {
-		async jwt({ token, user, account }) {
+		async jwt({ token, user }) {
 			if (user) {
-				token.id = user.id;
-				token.image = user.image;
-			}
-			if (account?.provider === "google") {
-				token.image = user?.image;
+				token.firstName = user.firstName || "";
+				token.lastName = user.lastName || "";
+				token.image = user.image || null;
 			}
 			return token;
 		},
 		async session({ session, token }) {
-			if (token) {
-				session.user.id = token.id as string;
+			if (token && session.user) {
+				session.user.id = token.sub!;
+				session.user.firstName = (token.firstName as string) || "";
+				session.user.lastName = (token.lastName as string) || "";
 				session.user.image = (token.image as string) || null;
 			}
 			return session;
