@@ -240,6 +240,7 @@ const FloorPlanCreator = () => {
 		setApiResponse({
 			...historyItem,
 			floorPlanImageCloudinaryUrl: historyItem.imageUrl,
+			floorPlanLayout: historyItem.floorPlanLayout || null,
 		});
 		setShowResults(true);
 	};
@@ -513,6 +514,7 @@ const FloorPlanCreator = () => {
 					1
 				)} x ${apiResponse.length.toFixed(1)} ${selectedUnit === "ft²" ? "ft" : "m"} area`,
 				imageUrl: apiResponse.floorPlanImageCloudinaryUrl || null,
+				floorPlanLayout: apiResponse.floorPlanLayout || null,
 			};
 
 			console.log("Final data to save:", dataToSave);

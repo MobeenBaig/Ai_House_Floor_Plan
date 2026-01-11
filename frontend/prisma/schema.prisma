@@ -94,21 +94,22 @@ model Plan {
 }
 
 model FloorPlanHistory {
-  id           String   @id @default(cuid())
-  userId       String
-  title        String?  // Optional title for the floor plan
-  width        Float
-  length       Float
-  bedrooms     Int
-  bathrooms    Int
-  kitchens     Int
-  livingRooms  Int
-  totalArea    Float
-  generatedAt  String
-  message      String?
-  imageUrl     String?
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
+  id                String   @id @default(cuid())
+  userId            String
+  title             String?  // Optional title for the floor plan
+  width             Float
+  length            Float
+  bedrooms          Int
+  bathrooms         Int
+  kitchens          Int
+  livingRooms       Int
+  totalArea         Float
+  generatedAt       String
+  message           String?
+  imageUrl          String?
+  floorPlanLayout   Json?    // Store the Gradio floor plan layout data
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 

@@ -94,6 +94,7 @@ export async function POST(request: NextRequest) {
 			message,
 			title,
 			imageUrl,
+			floorPlanLayout,
 		} = body;
 
 		// Validate required fields
@@ -127,6 +128,7 @@ export async function POST(request: NextRequest) {
 					generatedAt,
 					message: message || "",
 					imageUrl: imageUrl || null,
+					floorPlanLayout: floorPlanLayout || null,
 				},
 			});
 

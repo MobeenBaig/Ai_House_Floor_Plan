@@ -1,13 +1,16 @@
 import { motion } from "framer-motion";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { FloorPlanCanvas } from "@/components/Generate/GeneratedContent/FloorPlanCanvas";
 import {
 	FloorPlanRenderer,
 	FloorPlanRendererRef,
 } from "@/components/Generate/FloorPlanRenderer";
+import {
+	FloorPlanDimensions,
+	FloorPlanDimensionsRef,
+} from "@/components/Generate/FloorPlanDimensions";
 import { exportFloorPlanAsPNG } from "@/utils/floorPlanUtils";
-import { Home, Download, Printer, ArrowLeft } from "lucide-react";
+import { Home, Download, ArrowLeft, Maximize, Minimize } from "lucide-react";
 import { M_TO_FT } from "@/lib/utils";
 
 interface Inputs {
@@ -51,6 +54,8 @@ export function GeneratedContent({
 	onSaveAllDesigns,
 }: GenerateContentProps) {
 	const floorPlanRendererRef = useRef<FloorPlanRendererRef>(null);
+	const [viewMode, setViewMode] = useState<"standard" | "dimensions">("standard");
+	const [isFullscreen, setIsFullscreen] = useState(false);
 
 	const handleExportFloorPlan = () => {
 		const svgElement = floorPlanRendererRef.current?.getSVGElement();
@@ -206,22 +211,39 @@ export function GeneratedContent({
                         </p> */}
 									</div>
 									<div className="flex gap-3 mt-4 md:mt-0">
-										<Button
-											variant="outline"
-											className="border-foreground/20 text-foreground/70 hover:bg-foreground/10 hover:text-foreground rounded-full flex items-center gap-2"
-											onClick={() => window.print()}
-										>
-											<Printer className="h-4 w-4" />
-											Print
-										</Button>
 										{floorPlan.floorPlanLayout && (
-											<Button
-												className="bg-gradient-to-r from-purple-500 to-cyan-500 hover:from-purple-600 hover:to-cyan-600 text-white rounded-full flex items-center gap-2"
-												onClick={handleExportFloorPlan}
-											>
-												<Download className="h-4 w-4" />
-												Download
-											</Button>
+											<>
+												<Button
+													variant="outline"
+													className="border-foreground/20 text-foreground/70 hover:bg-foreground/10 hover:text-foreground rounded-full flex items-center gap-2"
+													onClick={() =>
+														setViewMode(
+															viewMode === "standard"
+																? "dimensions"
+																: "standard"
+														)
+													}
+												>
+													{viewMode === "standard"
+														? "Show Dimensions"
+														: "Standard View"}
+												</Button>
+												<Button
+													variant="outline"
+													className="border-foreground/20 text-foreground/70 hover:bg-foreground/10 hover:text-foreground rounded-full flex items-center gap-2"
+													onClick={() => setIsFullscreen(true)}
+												>
+													<Maximize className="h-4 w-4" />
+													View Fullscreen
+												</Button>
+												<Button
+													className="bg-gradient-to-r from-purple-500 to-cyan-500 hover:from-purple-600 hover:to-cyan-600 text-white rounded-full flex items-center gap-2"
+													onClick={handleExportFloorPlan}
+												>
+													<Download className="h-4 w-4" />
+													Download
+												</Button>
+											</>
 										)}
 									</div>
 								</div>
@@ -232,18 +254,33 @@ export function GeneratedContent({
 									></div>
 									<div className="relative bg-black/30 dark:bg-black/30 rounded-xl overflow-hidden">
 										{floorPlan.floorPlanLayout ? (
-											<FloorPlanRenderer
-												ref={floorPlanRendererRef}
-												data={floorPlan.floorPlanLayout}
-												width={1100}
-												height={500}
-											/>
+											viewMode === "standard" ? (
+												<FloorPlanRenderer
+													ref={floorPlanRendererRef}
+													data={floorPlan.floorPlanLayout}
+													width={1100}
+													height={700}
+												/>
+											) : (
+												<FloorPlanDimensions
+													ref={floorPlanRendererRef}
+													data={floorPlan.floorPlanLayout}
+													width={1100}
+													height={700}
+												/>
+											)
 										) : (
-											<FloorPlanCanvas
-												inputs={floorPlan}
-												variant="standard"
-												height={500}
-											/>
+											<div className="flex items-center justify-center h-[700px] bg-foreground/5 rounded-xl">
+												<div className="text-center p-8">
+													<p className="text-xl font-semibold text-foreground/80 mb-2">
+														No Floor Plan Available
+													</p>
+													<p className="text-foreground/60">
+														Unable to generate floor plan.
+														Please try again.
+													</p>
+												</div>
+											</div>
 										)}
 									</div>
 								</div>
@@ -336,6 +373,63 @@ export function GeneratedContent({
 					</div>
 				)}
 			</div>
+
+			{/* Fullscreen Modal */}
+			{isFullscreen && floorPlan.floorPlanLayout && (
+				<div className="fixed inset-0 z-[99999] bg-black flex flex-col top-16">
+					{/* Modal Header */}
+					<div className="flex justify-between items-center p-4 bg-black/80 border-b border-white/10">
+						<h3 className="text-white text-xl font-semibold">
+							Floor Plan -{" "}
+							{viewMode === "standard"
+								? "Standard View"
+								: "Dimensions View"}
+						</h3>
+						<div className="flex gap-3">
+							<Button
+								variant="outline"
+								className="bg-white/10 border-white/20 text-white hover:bg-white/20 rounded-full"
+								onClick={() =>
+									setViewMode(
+										viewMode === "standard"
+											? "dimensions"
+											: "standard"
+									)
+								}
+							>
+								{viewMode === "standard"
+									? "Show Dimensions"
+									: "Standard View"}
+							</Button>
+							<Button
+								variant="outline"
+								className="bg-white/10 border-white/20 text-white hover:bg-white/20 rounded-full gap-2"
+								onClick={() => setIsFullscreen(false)}
+							>
+								<Minimize className="h-4 w-4" />
+								Close
+							</Button>
+						</div>
+					</div>
+
+					{/* Modal Content */}
+					<div className="flex-1 overflow-auto flex items-center justify-center p-4">
+						{viewMode === "standard" ? (
+							<FloorPlanRenderer
+								data={floorPlan.floorPlanLayout}
+								width={1400}
+								height={900}
+							/>
+						) : (
+							<FloorPlanDimensions
+								data={floorPlan.floorPlanLayout}
+								width={1400}
+								height={900}
+							/>
+						)}
+					</div>
+				</div>
+			)}
 		</div>
 	);
 }
