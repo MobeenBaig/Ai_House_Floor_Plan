@@ -18,12 +18,138 @@ interface Inputs {
 	livingRooms: number;
 	floorPlanImageUrl?: string | null;
 	floorPlanImageCloudinaryUrl?: string | null;
+	floorPlanLayout?: any;
 }
 
 interface FloorPlan extends Inputs {
 	id: number;
 	color: string;
 }
+
+// Generate a simple fallback floor plan layout when backend fails
+const generateFallbackLayout = (inputs: Inputs) => {
+	const { width, length, bedrooms, bathrooms, kitchens, livingRooms } = inputs;
+
+	// Calculate room dimensions
+	const totalRooms = bedrooms + bathrooms + kitchens + livingRooms;
+	const avgRoomArea = (width * length) / totalRooms;
+	const roomWidth = Math.sqrt(avgRoomArea);
+
+	const rooms = [];
+	const edges: [string, string][] = [];
+	let currentX = 0;
+	let currentZ = 0;
+
+	// Generate living rooms
+	for (let i = 0; i < livingRooms; i++) {
+		const roomId = `livingroom_${String(i + 1).padStart(2, "0")}`;
+		const w = Math.min(roomWidth * 1.5, width - currentX);
+		const h = Math.min(roomWidth * 1.2, length - currentZ);
+
+		rooms.push({
+			id: roomId,
+			roomType: "LivingRoom",
+			floorPolygon: [
+				{ x: currentX, z: currentZ },
+				{ x: currentX + w, z: currentZ },
+				{ x: currentX + w, z: currentZ + h },
+				{ x: currentX, z: currentZ + h },
+			],
+		});
+
+		currentX += w;
+		if (currentX >= width) {
+			currentX = 0;
+			currentZ += h;
+		}
+	}
+
+	// Generate kitchens
+	for (let i = 0; i < kitchens; i++) {
+		const roomId = `kitchen_${String(i + 1).padStart(2, "0")}`;
+		const w = Math.min(roomWidth, width - currentX);
+		const h = Math.min(roomWidth, length - currentZ);
+
+		rooms.push({
+			id: roomId,
+			roomType: "Kitchen",
+			floorPolygon: [
+				{ x: currentX, z: currentZ },
+				{ x: currentX + w, z: currentZ },
+				{ x: currentX + w, z: currentZ + h },
+				{ x: currentX, z: currentZ + h },
+			],
+		});
+
+		if (rooms.length > 1) {
+			edges.push([rooms[rooms.length - 2].id, roomId]);
+		}
+
+		currentX += w;
+		if (currentX >= width) {
+			currentX = 0;
+			currentZ += h;
+		}
+	}
+
+	// Generate bedrooms
+	for (let i = 0; i < bedrooms; i++) {
+		const roomId = `bedroom_${String(i + 1).padStart(2, "0")}`;
+		const w = Math.min(roomWidth, width - currentX);
+		const h = Math.min(roomWidth, length - currentZ);
+
+		rooms.push({
+			id: roomId,
+			roomType: "Bedroom",
+			floorPolygon: [
+				{ x: currentX, z: currentZ },
+				{ x: currentX + w, z: currentZ },
+				{ x: currentX + w, z: currentZ + h },
+				{ x: currentX, z: currentZ + h },
+			],
+		});
+
+		if (rooms.length > 1) {
+			edges.push([rooms[rooms.length - 2].id, roomId]);
+		}
+
+		currentX += w;
+		if (currentX >= width) {
+			currentX = 0;
+			currentZ += h;
+		}
+	}
+
+	// Generate bathrooms
+	for (let i = 0; i < bathrooms; i++) {
+		const roomId = `bathroom_${String(i + 1).padStart(2, "0")}`;
+		const w = Math.min(roomWidth * 0.7, width - currentX);
+		const h = Math.min(roomWidth * 0.7, length - currentZ);
+
+		rooms.push({
+			id: roomId,
+			roomType: "Bathroom",
+			floorPolygon: [
+				{ x: currentX, z: currentZ },
+				{ x: currentX + w, z: currentZ },
+				{ x: currentX + w, z: currentZ + h },
+				{ x: currentX, z: currentZ + h },
+			],
+		});
+
+		if (rooms.length > 1) {
+			edges.push([rooms[rooms.length - 2].id, roomId]);
+		}
+
+		currentX += w;
+		if (currentX >= width) {
+			currentX = 0;
+			currentZ += h;
+		}
+	}
+
+	return { rooms, edges };
+};
 
 const FloorPlanCreator = () => {
 	const [showResults, setShowResults] = useState(false);
@@ -228,8 +354,12 @@ const FloorPlanCreator = () => {
 				});
 
 				// For now, use the input data as mock response so UI still works
-				console.log("Using input data as fallback...");
-				setApiResponse(dataToSend);
+				console.log(
+					"Using input data as fallback with generated floor plan layout..."
+				);
+				// Generate a simple fallback floor plan layout based on inputs
+				const fallbackLayout = generateFallbackLayout(dataToSend);
+				setApiResponse({ ...dataToSend, floorPlanLayout: fallbackLayout });
 				return;
 			}
 

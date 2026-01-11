@@ -1,6 +1,12 @@
 import { motion } from "framer-motion";
+import { useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { FloorPlanCanvas } from "@/components/Generate/GeneratedContent/FloorPlanCanvas";
+import {
+	FloorPlanRenderer,
+	FloorPlanRendererRef,
+} from "@/components/Generate/FloorPlanRenderer";
+import { exportFloorPlanAsPNG } from "@/utils/floorPlanUtils";
 import { Home, Download, Printer, ArrowLeft } from "lucide-react";
 import { M_TO_FT } from "@/lib/utils";
 
@@ -11,6 +17,7 @@ interface Inputs {
 	bathrooms: number;
 	kitchens: number;
 	livingRooms: number;
+	floorPlanLayout?: any;
 }
 
 interface FloorPlan extends Inputs {
@@ -43,6 +50,15 @@ export function GeneratedContent({
 	selectedUnit = "m²",
 	onSaveAllDesigns,
 }: GenerateContentProps) {
+	const floorPlanRendererRef = useRef<FloorPlanRendererRef>(null);
+
+	const handleExportFloorPlan = () => {
+		const svgElement = floorPlanRendererRef.current?.getSVGElement();
+		if (svgElement) {
+			exportFloorPlanAsPNG(svgElement, `floor-plan-${Date.now()}`);
+		}
+	};
+
 	return (
 		<div
 			className={`flex-1 overflow-y-auto transition-all duration-300 ${
@@ -198,10 +214,15 @@ export function GeneratedContent({
 											<Printer className="h-4 w-4" />
 											Print
 										</Button>
-										<Button className="bg-gradient-to-r from-purple-500 to-cyan-500 hover:from-purple-600 hover:to-cyan-600 text-white rounded-full flex items-center gap-2">
-											<Download className="h-4 w-4" />
-											Download
-										</Button>
+										{floorPlan.floorPlanLayout && (
+											<Button
+												className="bg-gradient-to-r from-purple-500 to-cyan-500 hover:from-purple-600 hover:to-cyan-600 text-white rounded-full flex items-center gap-2"
+												onClick={handleExportFloorPlan}
+											>
+												<Download className="h-4 w-4" />
+												Download
+											</Button>
+										)}
 									</div>
 								</div>
 
@@ -210,11 +231,20 @@ export function GeneratedContent({
 										className={`absolute inset-0 bg-gradient-to-r ${floorPlan.color} opacity-10 rounded-2xl`}
 									></div>
 									<div className="relative bg-black/30 dark:bg-black/30 rounded-xl overflow-hidden">
-										<FloorPlanCanvas
-											inputs={floorPlan}
-											variant="standard"
-											height={500}
-										/>
+										{floorPlan.floorPlanLayout ? (
+											<FloorPlanRenderer
+												ref={floorPlanRendererRef}
+												data={floorPlan.floorPlanLayout}
+												width={1100}
+												height={500}
+											/>
+										) : (
+											<FloorPlanCanvas
+												inputs={floorPlan}
+												variant="standard"
+												height={500}
+											/>
+										)}
 									</div>
 								</div>
 

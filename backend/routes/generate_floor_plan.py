@@ -154,14 +154,7 @@ async def generate_complete_floor_plan(request: PlanInput):
                     
                     # Try multiple endpoint patterns - Gradio API can vary
                     api_names_to_try = [
-                        "/generate_floorplan",
-                        "generate_floorplan",
-                        "/predict",
-                        "predict",
-                        "/generate",
-                        "generate",
-                        "/api/predict",
-                        None  # Try default endpoint (no api_name)
+                       "/gradio_wrapper"
                     ]
                     
                     for api_name in api_names_to_try:
