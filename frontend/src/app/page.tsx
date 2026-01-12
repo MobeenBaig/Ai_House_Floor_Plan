@@ -230,7 +230,7 @@ const HomePage = () => {
 								/>
 								<div className="relative w-full h-auto">
 									<Image
-										src="/3d-floor-plan-1000x1000.png"
+										src="/sample.png"
 										alt="Floor plan example"
 										width={1000}
 										height={1000}
@@ -635,7 +635,7 @@ const HomePage = () => {
 									transition={{ duration: 0.3 }}
 								>
 									<Image
-										src="/3d-floor-plan-1000x1000.png"
+										src="/sample.png"
 										alt="Floor plan preview"
 										width={1000}
 										height={1000}
